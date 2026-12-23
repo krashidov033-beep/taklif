@@ -827,7 +827,7 @@
     const months = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentyabr", "oktyabr", "noyabr", "dekabr"];
     const days = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
     const timeOptions = ["12:00", "14:00", "16:00", "18:00", "19:30", "20:30"];
-    const placeOptions = ["☕️ Kofe ichamiz", "🍽️ Mazali ovqat", "🎬 Kinoga boramiz", "🌃 Kechki sayr", "🍰 Desert & choy", "🎳 Bouling / o‘yin", "🚗 Mashinada aylanish", "✨ Menga syurpriz"];
+    const placeOptions = ["☕️ Kofe ichamiz", "🍽️ Mazali ovqat", "🎬 Kinoga boramiz", "🌃 Kechki sayr", "🍰 Desert & choy", "🎳 Bouling / o‘yin", "🚗 Mashinada aylanish", "✨ Sizga syurpriz"];
     const wishOptions = ["💐 Gul", "📸 Rasmga tushish", "🎵 Musiqa", "💬 Gaplashish", "🍫 Shirinlik"];
 
     const toastEl = document.getElementById("toast");
@@ -846,26 +846,69 @@
 
     function buildSmartTips(placesArr, wishesArr) {
       const tips = [];
-      const p = placesArr || [], w = wishesArr || [];
-      const has = (a, k) => a.some(x => x.includes(k));
-      const prep = [];
-      if (has(p, "Kino")) prep.push(["popkorn", "Popkornni o‘zim olib qo‘yaman 🍿", "🍿"]);
-      if (has(w, "Gul")) prep.push(["gul", "Gulni ham esdan chiqarmayman 💐", "💐"]);
-      if (has(w, "Shirin")) prep.push(["shirinlik", "Shirinlikni ham esdan chiqarmayman 🍫", "🍫"]);
-      if (prep.length === 1) tips.push(prep[0][1]);
-      else if (prep.length === 2) tips.push(prep[0][0][0].toUpperCase() + prep[0][0].slice(1) + "ni ham, " + prep[1][0] + "ni ham esdan chiqarmayman " + prep[0][2] + prep[1][2]);
-      else if (prep.length >= 3) tips.push("Popkorn, gul va shirinlikni o‘zim tayyorlab qo‘yaman 🍿💐🍫");
-      else {
-        const pm = [["Kofe","Eng mazali kofe va iliq suhbat tayyor bo‘ladi ☕️"],["sayr","Qulay oyoq kiyim kiyib oling, chiroyli aylanamiz ✨"],["ovqat","Mazali joyni o‘zim tanlab qo‘yaman 🍽️"],["Desert","Shirin va fayzli kunimiz bo‘ladi 🍰"],["Bouling","Yutish-yutqazish muhim emas — mazza qilib o‘ynaymiz 🎳"],["Mashina","Pleylistingizni tayyorlab qo‘ying, aylanamiz 🚗"],["syurpriz","Biroz sabr qiling — syurpriz yoqishi aniq 🎁"]];
-        let ok = false;
-        for (const [k, v] of pm) if (has(p, k)) { tips.push(v); ok = true; break; }
-        if (!ok && has(w, "Rasm")) tips.push("Zo‘r rasmga tushadigan joylarni tanlab qo‘yaman 📸");
-        else if (!ok && has(w, "Musiqa")) tips.push("Yoqimli musiqalarni ham tayyorlab qo‘yaman 🎵");
+      const p = placesArr || [];
+      const w = wishesArr || [];
+      const has = (arr, key) => arr.some(x => x.toLowerCase().includes(key.toLowerCase()));
+
+      const combo = [];
+      if (has(p, "kino")) combo.push("popkornni o‘zim olib qo‘yaman 🍿");
+      if (has(w, "gul")) combo.push("gulni ham unutmayman 💐");
+      if (has(w, "shirin")) combo.push("shirinlikni ham tayyorlab qo‘yaman 🍫");
+
+      if (combo.length === 1) {
+        tips.push(combo[0][0].toUpperCase() + combo[0].slice(1) + " — siz faqat kayfiyatingizni oling.");
+      } else if (combo.length === 2) {
+        tips.push(combo[0][0].toUpperCase() + combo[0].slice(1) + " va " + combo[1] + ".");
+      } else if (combo.length >= 3) {
+        tips.push("Popkorn, gul va shirinlikning barchasi men tarafdan 🍿💐🍫");
+      } else {
+        const placeMap = [
+          ["kofe", "Eng mazali kofe va iliq suhbat tayyor bo‘ladi ☕️"],
+          ["ovqat", "Mazali joyni oldindan o‘zim tanlab qo‘yaman 🍽️"],
+          ["sayr", "Qulay oyoq kiyim kiyib oling, chiroyli aylanamiz ✨"],
+          ["desert", "Shirin va fayzli suhbatimiz bo‘ladi 🍰"],
+          ["bouling", "Kim yutishi muhim emas — mazza qilib o‘ynaymiz 🎳"],
+          ["mashina", "Yo‘lga mos pleylist tayyorlab qo‘yaman 🚗"],
+          ["syurpriz", "Sizga ham kichik syurprizim bor — yoqadi degan umiddaman 🎁"]
+        ];
+        for (const [key, msg] of placeMap) {
+          if (has(p, key)) {
+            tips.push(msg);
+            break;
+          }
+        }
       }
-      const m = state.dateParts ? state.dateParts.month : new Date().getMonth();
-      const h = state.timeLabel ? parseInt(state.timeLabel.split(":")[0], 10) : 18;
-      if ([10,11,0,1,2].includes(m)) tips.push(h >= 16 || has(p, "sayr") ? "Kechqurun sovuqroq bo‘ladi, issiqroq kiyinib oling 🧣" : "Havo salqin — issiqroq kiyinib oling, o‘zingizni asrang 🧣");
-      tips.push(GUEST_NAME ? GUEST_NAME + ", eng chiroyli tabassumingiz bilan chiqsangiz yetadi — sizni ko‘rishni kutyapman 🤍" : "Eng chiroyli tabassumingiz bilan chiqsangiz yetadi — sizni ko‘rishni kutyapman 🤍");
+
+      const extraWishes = [];
+      if (has(w, "rasm")) extraWishes.push("Zo‘r kadrlar chiqadigan joylarni topib qo‘yaman 📸");
+      if (has(w, "musiqa")) extraWishes.push("Kayfiyatni ko‘taradigan treklarni tayyorlayman 🎵");
+      if (has(w, "gaplash")) extraWishes.push("Shoshilmay, hamma gapni bemalol gaplashamiz 💬");
+
+      if (extraWishes.length) {
+        tips.push(extraWishes[0]);
+      } else {
+        const month = state.dateParts ? state.dateParts.month : new Date().getMonth();
+        const hour = state.timeLabel ? parseInt(state.timeLabel.split(":")[0], 10) : 18;
+        if ([10, 11, 0, 1, 2].includes(month)) {
+          tips.push(
+            hour >= 16 || has(p, "sayr")
+              ? "Kechqurun salqinroq bo‘ladi, issiqroq kiyinib oling 🧣"
+              : "Havo salqin — issiqroq kiyinib oling, o‘zingizni asrang 🧣"
+          );
+        } else {
+          tips.push(
+            hour >= 18
+              ? "Kechki shabada yoqimli bo‘ladi — yengil ustki kiyim oling ✨"
+              : "Kunduzgi kayfiyat bilan boshlaymiz — qulay kiyinib oling ☀️"
+          );
+        }
+      }
+
+      const closing = GUEST_NAME
+        ? `${GUEST_NAME}, eng chiroyli tabassumingiz bilan chiqsangiz yetadi — sizni ko‘rishni kutyapman 🤍`
+        : "Eng chiroyli tabassumingiz bilan chiqsangiz yetadi — sizni ko‘rishni kutyapman 🤍";
+      tips.push(closing);
+
       return tips;
     }
 
@@ -1022,7 +1065,6 @@
 
     yesBtn.addEventListener("click", () => { noBtn.style.display = "none"; launchHearts(); goToStep(2); });
 
-    // === 2-BOSQICH: Sana va soat (ketma-ket kunlar: 25..30) ===
     const dateGrid = document.getElementById("dateGrid");
     const timeGrid = document.getElementById("timeGrid");
     const customTime = document.getElementById("customTime");

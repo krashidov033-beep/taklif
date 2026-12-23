@@ -106,7 +106,7 @@
       --scheme: light;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -161,7 +161,6 @@
       background: radial-gradient(circle at 50% 45%, transparent 55%, rgba(65, 28, 52, 0.22) 100%);
     }
 
-    /* Tepadagi suzuvchi boshqaruv tugmalari */
     .fab {
       position: fixed;
       top: 12px;
@@ -281,7 +280,6 @@
 
     .center { text-align: center; }
 
-    /* Emoji endi har doim tepada, markazda turadi */
     .hero-emoji {
       display: block;
       width: fit-content;
@@ -643,7 +641,6 @@
       margin-bottom: 10px;
     }
 
-    /* Jonli taymer */
     .countdown-box {
       margin: 8px 0 12px;
       padding: 12px 11px 11px;
@@ -699,7 +696,6 @@
       padding: 6px 0 2px;
     }
 
-    /* Haqiqiy kinoteatr/VIP chipta: shaffof kesim + shtrix-kod */
     .ticket {
       --cut-y: 66%;
       position: relative;
@@ -855,7 +851,6 @@
       font-weight: 700;
     }
 
-    /* Kalendar va tahrirlash tugmalari */
     .final-actions {
       display: flex;
       flex-direction: column;
@@ -922,7 +917,6 @@
   <div class="toast" id="toast"></div>
 
   <main class="card" id="mainCard">
-    <!-- 1-BOSQICH: Taklif -->
     <section class="step active center" id="step1">
       <div class="hero-emoji">🌙✨</div>
       <div class="eyebrow">Maxsus taklif</div>
@@ -934,7 +928,6 @@
       </div>
     </section>
 
-    <!-- 2-BOSQICH: Sana va vaqt -->
     <section class="step" id="step2">
       <div class="eyebrow">Sana va vaqt</div>
       <h1 id="step2Title">Qachon sizga qulay?</h1>
@@ -962,7 +955,6 @@
       </div>
     </section>
 
-    <!-- 3-BOSQICH: Joy, reja va istaklar -->
     <section class="step" id="step3">
       <div class="eyebrow">Joy va reja</div>
       <h1>Qayerga boramiz?</h1>
@@ -988,7 +980,6 @@
       </div>
     </section>
 
-    <!-- 4-BOSQICH: Qayerdan olib ketay + aloqa + izoh -->
     <section class="step" id="step4">
       <div class="eyebrow">Olib ketish</div>
       <h1>Qayerdan olib ketay?</h1>
@@ -1024,7 +1015,6 @@
       </div>
     </section>
 
-    <!-- 5-EKRAN: Haqiqiy VIP chipta + taymer + aqlli eslatma + kalendar -->
     <section class="step center" id="step5">
       <div class="hero-emoji">🎉💖</div>
       <div class="status-pill" id="statusPill">✓ Javobingiz qabul qilindi</div>
@@ -1074,12 +1064,13 @@
 
   <script>
     // === ASOSIY SOZLAMALAR ===
-    const DAYS_AHEAD = 4; // 4 = bugun + 4 kun (24 -> 28 dekabr). Xohlasang 3 yoki 7 qilasan
-    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw9rcsiNlNFQTeng36MNuQ4gKMgrhk8OdGJ5fpu5iQel29N0r_2aN5t_MPcHrmFfrxU/exec"; // Google Apps Script havolasini shu yerga qo'yamiz
+    const START_OFFSET_DAYS = 1; // Bugundan +1 kun (masalan, 24 -> 25)
+    const STEP_DAYS = 5;         // Har bir keyingi sana orasidagi farq (5 kun)
+    const DATE_COUNT = 5;        // Ko'rsatiladigan sanalar soni (masalan, 25, 30, 4, 9, 14)
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw9rcsiNlNFQTeng36MNuQ4gKMgrhk8OdGJ5fpu5iQel29N0r_2aN5t_MPcHrmFfrxU/exec";
     const urlParams = new URLSearchParams(window.location.search);
     const SENDER_KEY = urlParams.get("k") || "";
 
-    // Shaxsiy ism (?ism=Madina)
     const rawName = (urlParams.get("ism") || urlParams.get("name") || "").trim().replace(/\s+/g, " ").slice(0, 32);
     const GUEST_NAME = rawName ? rawName.charAt(0).toUpperCase() + rawName.slice(1) : "";
 
@@ -1089,7 +1080,6 @@
       document.getElementById("step2Title").textContent = `${GUEST_NAME}, qachon sizga qulay?`;
     }
 
-    // === MAYIN LO-FI FON MUSIQASI (Web Audio API — internetsiz ham ishlaydi) ===
     const musicBtn = document.getElementById("musicBtn");
     const musicLbl = document.getElementById("musicLbl");
     let audioCtx = null;
@@ -1100,10 +1090,10 @@
     let chordIdx = 0;
 
     const chords = [
-      [174.61, 220.00, 261.63, 329.63], // Fmaj7
-      [164.81, 196.00, 246.94, 293.66], // Em7
-      [146.83, 174.61, 220.00, 261.63], // Dm7
-      [130.81, 164.81, 196.00, 246.94]  // Cmaj7
+      [174.61, 220.00, 261.63, 329.63],
+      [164.81, 196.00, 246.94, 293.66],
+      [146.83, 174.61, 220.00, 261.63],
+      [130.81, 164.81, 196.00, 246.94]
     ];
 
     function initAudio() {
@@ -1118,7 +1108,6 @@
       masterGain = audioCtx.createGain();
       masterGain.gain.value = 0.0001;
 
-      // Yengil ambient aks-sado (echo/reverb hissi)
       const delay = audioCtx.createDelay();
       delay.delayTime.value = 0.36;
       const fb = audioCtx.createGain();
@@ -1161,15 +1150,13 @@
       const chord = chords[chordIdx % chords.length];
       chordIdx++;
 
-      // Issiq pad / elektr pianino arpedjiosi
       chord.forEach((f, i) => {
         playNote(f, now + i * 0.095, 3.6, i === 0 ? 0.17 : 0.11, "triangle");
         playNote(f * 0.5, now + 0.02, 3.8, i === 0 ? 0.12 : 0.0, "sine");
       });
 
-      // Mayin baland nota (music-box bezagi)
-      const sparkle1 = chord[(chordIdx + 1) % chord.length] * 2;
-      const sparkle2 = chord[(chordIdx + 2) % chord.length] * 2;
+      const sparkle1 = chord[(chordIdx + 1) % chords.length] * 2;
+      const sparkle2 = chord[(chordIdx + 2) % chords.length] * 2;
       playNote(sparkle1, now + 1.05, 1.9, 0.055, "sine");
       playNote(sparkle2, now + 2.25, 1.8, 0.042, "sine");
     }
@@ -1219,7 +1206,6 @@
       }
     });
 
-    // === 3 xil REALISTIK CANVAS FONI ===
     const themes = [
       { id: "aurora", label: "🌌 Aurora", meta: "#040914" },
       { id: "bokeh", label: "✨ Oltin Bokeh", meta: "#120906" },
@@ -1626,7 +1612,6 @@
     }
     render();
 
-    // === HOLAT ===
     const state = {
       step: 1,
       maxStep: 1,
@@ -1681,34 +1666,32 @@
       }[ch]));
     }
 
-    // === AQLLI ESLATMA ===
     function buildSmartTips(placesArr, wishesArr) {
-  const tips = [];
-  const p = placesArr || [], w = wishesArr || [];
-  const has = (a, k) => a.some(x => x.includes(k));
-  const prep = [];
-  if (has(p, "Kino")) prep.push(["popkorn", "Popkornni o‘zim olib qo‘yaman 🍿", "🍿"]);
-  if (has(w, "Gul")) prep.push(["gul", "Gulni ham esdan chiqarmayman 💐", "💐"]);
-  if (has(w, "Shirin")) prep.push(["shirinlik", "Shirinlikni ham esdan chiqarmayman 🍫", "🍫"]);
-  if (prep.length === 1) tips.push(prep[0][1]);
-  else if (prep.length === 2) tips.push(prep[0][0][0].toUpperCase() + prep[0][0].slice(1) + "ni ham, " + prep[1][0] + "ni ham esdan chiqarmayman " + prep[0][2] + prep[1][2]);
-  else if (prep.length >= 3) tips.push("Popkorn, gul va shirinlikni o‘zim tayyorlab qo‘yaman 🍿💐🍫");
-  else {
-    const pm = [["Kofe","Eng mazali kofe va iliq suhbat tayyor bo‘ladi ☕️"],["sayr","Qulay oyoq kiyim kiyib oling, chiroyli aylanamiz ✨"],["ovqat","Mazali joyni o‘zim tanlab qo‘yaman 🍽️"],["Desert","Shirin va fayzli kunimiz bo‘ladi 🍰"],["Bouling","Yutish-yutqazish muhim emas — mazza qilib o‘ynaymiz 🎳"],["Mashina","Pleylistingizni tayyorlab qo‘ying, aylanamiz 🚗"],["syurpriz","Biroz sabr qiling — syurpriz yoqishi aniq 🎁"]];
-    let ok = false;
-    for (const [k, v] of pm) if (has(p, k)) { tips.push(v); ok = true; break; }
-    if (!ok && has(w, "Rasm")) tips.push("Zo‘r rasmga tushadigan joylarni tanlab qo‘yaman 📸");
-    else if (!ok && has(w, "Musiqa")) tips.push("Yoqimli musiqalarni ham tayyorlab qo‘yaman 🎵");
-  }
-  const m = (typeof state !== "undefined" && state.dateParts) ? state.dateParts.month : new Date().getMonth();
-  const h = (typeof state !== "undefined" && state.timeLabel) ? parseInt(state.timeLabel.split(":")[0], 10) : 18;
-  if ([10,11,0,1,2].includes(m)) tips.push(h >= 16 || has(p, "sayr") ? "Kechqurun sovuqroq bo‘ladi, issiqroq kiyinib oling 🧣" : "Havo salqin — issiqroq kiyinib oling, o‘zingizni asrang 🧣");
-  const gn = (typeof GUEST_NAME !== "undefined" && GUEST_NAME) ? GUEST_NAME : "";
-  tips.push(gn ? gn + ", eng chiroyli tabassumingiz bilan chiqsangiz yetadi — sizni ko‘rishni kutyapman 🤍" : "Eng chiroyli tabassumingiz bilan chiqsangiz yetadi — sizni ko‘rishni kutyapman 🤍");
-  return tips;
-}
+      const tips = [];
+      const p = placesArr || [], w = wishesArr || [];
+      const has = (a, k) => a.some(x => x.includes(k));
+      const prep = [];
+      if (has(p, "Kino")) prep.push(["popkorn", "Popkornni o‘zim olib qo‘yaman 🍿", "🍿"]);
+      if (has(w, "Gul")) prep.push(["gul", "Gulni ham esdan chiqarmayman 💐", "💐"]);
+      if (has(w, "Shirin")) prep.push(["shirinlik", "Shirinlikni ham esdan chiqarmayman 🍫", "🍫"]);
+      if (prep.length === 1) tips.push(prep[0][1]);
+      else if (prep.length === 2) tips.push(prep[0][0][0].toUpperCase() + prep[0][0].slice(1) + "ni ham, " + prep[1][0] + "ni ham esdan chiqarmayman " + prep[0][2] + prep[1][2]);
+      else if (prep.length >= 3) tips.push("Popkorn, gul va shirinlikni o‘zim tayyorlab qo‘yaman 🍿💐🍫");
+      else {
+        const pm = [["Kofe","Eng mazali kofe va iliq suhbat tayyor bo‘ladi ☕️"],["sayr","Qulay oyoq kiyim kiyib oling, chiroyli aylanamiz ✨"],["ovqat","Mazali joyni o‘zim tanlab qo‘yaman 🍽️"],["Desert","Shirin va fayzli kunimiz bo‘ladi 🍰"],["Bouling","Yutish-yutqazish muhim emas — mazza qilib o‘ynaymiz 🎳"],["Mashina","Pleylistingizni tayyorlab qo‘ying, aylanamiz 🚗"],["syurpriz","Biroz sabr qiling — syurpriz yoqishi aniq 🎁"]];
+        let ok = false;
+        for (const [k, v] of pm) if (has(p, k)) { tips.push(v); ok = true; break; }
+        if (!ok && has(w, "Rasm")) tips.push("Zo‘r rasmga tushadigan joylarni tanlab qo‘yaman 📸");
+        else if (!ok && has(w, "Musiqa")) tips.push("Yoqimli musiqalarni ham tayyorlab qo‘yaman 🎵");
+      }
+      const m = (typeof state !== "undefined" && state.dateParts) ? state.dateParts.month : new Date().getMonth();
+      const h = (typeof state !== "undefined" && state.timeLabel) ? parseInt(state.timeLabel.split(":")[0], 10) : 18;
+      if ([10,11,0,1,2].includes(m)) tips.push(h >= 16 || has(p, "sayr") ? "Kechqurun sovuqroq bo‘ladi, issiqroq kiyinib oling 🧣" : "Havo salqin — issiqroq kiyinib oling, o‘zingizni asrang 🧣");
+      const gn = (typeof GUEST_NAME !== "undefined" && GUEST_NAME) ? GUEST_NAME : "";
+      tips.push(gn ? gn + ", eng chiroyli tabassumingiz bilan chiqsangiz yetadi — sizni ko‘rishni kutyapman 🤍" : "Eng chiroyli tabassumingiz bilan chiqsangiz yetadi — sizni ko‘rishni kutyapman 🤍");
+      return tips;
+    }
 
-    // === SHTRIX-KOD ===
     function renderBarcode(codeStr) {
       const svg = document.getElementById("barcodeSvg");
       let seed = 0;
@@ -1731,7 +1714,6 @@
       svg.innerHTML = rects;
     }
 
-    // === KALENDAR (.ics va Google Calendar) ===
     function fmtIcsDate(d) {
       const pad = n => String(n).padStart(2, "0");
       return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
@@ -1823,7 +1805,6 @@
       showToast("Kalendar fayli tayyor ✓");
     });
 
-    // === TAYMER ===
     let countdownTimer = null;
     function getTargetDate() {
       if (!state.dateParts || !state.timeLabel) return null;
@@ -1884,7 +1865,6 @@
       countdownTimer = setInterval(tick, 1000);
     }
 
-    // === BOSQICH ALMASHTIRISH ===
     function goToStep(num) {
       state.step = num;
       if (num <= 4 && num > state.maxStep) state.maxStep = num;
@@ -1904,7 +1884,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // === 1-BOSQICH: Qochadigan tugma ===
     const yesBtn = document.getElementById("yesBtn");
     const noBtn = document.getElementById("noBtn");
     const step1Btns = document.getElementById("step1Btns");
@@ -2021,7 +2000,7 @@
       goToStep(2);
     });
 
-    // === 2-BOSQICH: Sana va soat ===
+    // === 2-BOSQICH: Sana va soat (bugun + 1 dan boshlab 5 kunlik farq) ===
     const dateGrid = document.getElementById("dateGrid");
     const timeGrid = document.getElementById("timeGrid");
     const customTime = document.getElementById("customTime");
@@ -2029,20 +2008,21 @@
     const toStep3Btn = document.getElementById("toStep3");
     const step2Err = document.getElementById("step2Err");
 
-    const today = new Date();
+    const now = new Date();
+    const baseStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() + START_OFFSET_DAYS);
+
     let firstLbl = "", lastLbl = "";
-    for (let i = 0; i <= DAYS_AHEAD; i++) {
-      const d = new Date(today);
-      d.setDate(today.getDate() + i);
+    for (let i = 0; i < DATE_COUNT; i++) {
+      const d = new Date(baseStart.getFullYear(), baseStart.getMonth(), baseStart.getDate() + i * STEP_DAYS);
       const yr = d.getFullYear();
       const mo = d.getMonth();
       const num = d.getDate();
       const mon = months[mo];
       const wd = days[d.getDay()];
-      const tag = i === 0 ? "Bugun" : i === 1 ? "Ertaga" : wd;
+      const tag = i === 0 ? "Ertaga" : `+${i * STEP_DAYS} kun`;
       const full = `${num}-${mon} (${wd})`;
       if (i === 0) firstLbl = `${num}-${mon}`;
-      if (i === DAYS_AHEAD) lastLbl = `${num}-${mon}`;
+      if (i === DATE_COUNT - 1) lastLbl = `${num}-${mon}`;
 
       const btn = document.createElement("button");
       btn.type = "button";
@@ -2131,7 +2111,6 @@
       goToStep(3);
     });
 
-    // === 3-BOSQICH: Reja va istaklar ===
     const placeGrid = document.getElementById("placeGrid");
     const wishGrid = document.getElementById("wishGrid");
     const customPlaceInput = document.getElementById("customPlace");
@@ -2190,7 +2169,6 @@
       goToStep(4);
     });
 
-    // === 4-BOSQICH: Olib ketish + aloqa + izoh ===
     const pickupAddr = document.getElementById("pickupAddr");
     const contactTypeRow = document.getElementById("contactTypeRow");
     const contactVal = document.getElementById("contactVal");
@@ -2286,9 +2264,7 @@
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(payload)
           });
-        } catch (_) {
-          // Chipta baribir ko'rsatiladi
-        }
+        } catch (_) {}
         statusPill.textContent = isUpdate ? "✓ O‘zgarish yetib bordi" : "✓ Javobingiz yetib bordi";
       } else {
         statusPill.textContent = isUpdate ? "✓ O‘zgarish saqlandi" : "✓ Javobingiz qabul qilindi";
@@ -2331,7 +2307,6 @@
         btn.addEventListener("click", () => goToStep(Number(btn.dataset.edit)));
       });
 
-      // Aqlli eslatma (XSS'siz textContent bilan)
       const tipBox = document.getElementById("smartTip");
       tipBox.innerHTML = "";
       buildSmartTips(placesArr, wishesArr).forEach(line => {
@@ -2340,7 +2315,6 @@
         tipBox.appendChild(p);
       });
 
-      // Shtrix-kod va sana kodi
       renderBarcode(`${state.ticketCode}-${state.dateLabel}-${state.timeLabel}`);
       const pad = n => String(n).padStart(2, "0");
       const dp = state.dateParts
@@ -2362,7 +2336,7 @@
 
     document.getElementById("editAgainBtn").addEventListener("click", () => goToStep(2));
   </script>
-<style id="cleanFix">#icsBtn,#gcalLink,#barcodeMeta,#ticketCode,.ticket-code,.barcode,.barcode-wrap,.barcode-box{display:none!important}.ticket-head{justify-content:center!important;text-align:center!important}.final-actions{display:block!important}#editAgainBtn{width:100%!important;grid-column:1/-1!important}#smartTip p+p{margin-top:6px!important}</style>
-<script>(function(){function h(){["icsBtn","gcalLink","ticketCode"].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display="none";});var bm=document.getElementById("barcodeMeta");if(bm){bm.style.display="none";var pr=bm.previousElementSibling;if(pr&&pr.id!=="smartTip"&&!pr.querySelector("#smartTip"))pr.style.display="none";}var s5=document.getElementById("step5");if(s5)s5.querySelectorAll("div,span,a,button,p").forEach(function(el){if(el.children.length===0){var t=(el.textContent||"").trim();if(/^#\d{3,6}$/.test(t)||/VIP PASS/i.test(t)||/Kalendarga qo/i.test(t)||/Google Calendar/i.test(t))el.style.display="none";}});}h();new MutationObserver(h).observe(document.body,{childList:true,subtree:true});})();</script>
+  <style id="cleanFix">#icsBtn,#gcalLink,#barcodeMeta,#ticketCode,.ticket-code,.barcode,.barcode-wrap,.barcode-box{display:none!important}.ticket-head{justify-content:center!important;text-align:center!important}.final-actions{display:block!important}#editAgainBtn{width:100%!important;grid-column:1/-1!important}#smartTip p+p{margin-top:6px!important}</style>
+  <script>(function(){function h(){["icsBtn","gcalLink","ticketCode"].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display="none";});var bm=document.getElementById("barcodeMeta");if(bm){bm.style.display="none";var pr=bm.previousElementSibling;if(pr&&pr.id!=="smartTip"&&!pr.querySelector("#smartTip"))pr.style.display="none";}var s5=document.getElementById("step5");if(s5)s5.querySelectorAll("div,span,a,button,p").forEach(function(el){if(el.children.length===0){var t=(el.textContent||"").trim();if(/^#\d{3,6}$/.test(t)||/VIP PASS/i.test(t)||/Kalendarga qo/i.test(t)||/Google Calendar/i.test(t))el.style.display="none";}});}h();new MutationObserver(h).observe(document.body,{childList:true,subtree:true});})();</script>
 </body>
 </html>

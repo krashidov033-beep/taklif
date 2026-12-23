@@ -451,9 +451,8 @@
   </main>
 
   <script>
-    // === ASOSIY SOZLAMALAR ===
-    const START_OFFSET_DAYS = 1; // Bugundan +1 kun (masalan, 24 -> 25)
-    const DAYS_AHEAD = 5;        // Ketma-ket 6 kun: 25, 26, 27, 28, 29, 30
+    const START_OFFSET_DAYS = 1;
+    const DAYS_AHEAD = 5;
     const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw9rcsiNlNFQTeng36MNuQ4gKMgrhk8OdGJ5fpu5iQel29N0r_2aN5t_MPcHrmFfrxU/exec";
     const urlParams = new URLSearchParams(window.location.search);
     const SENDER_KEY = urlParams.get("k") || "";
@@ -472,33 +471,34 @@
     let audioCtx = null, masterGain = null, masterFilter = null, musicInterval = null, musicOn = false, chordIdx = 0;
 
     const chords = [
-      [174.61, 220.00, 261.63, 329.63],
-      [164.81, 196.00, 246.94, 293.66],
-      [146.83, 174.61, 220.00, 261.63],
-      [130.81, 164.81, 196.00, 246.94]
+      [261.63, 329.63, 392.00, 493.88],
+      [220.00, 261.63, 329.63, 392.00],
+      [174.61, 220.00, 261.63, 349.23],
+      [196.00, 246.94, 293.66, 392.00]
     ];
 
     function initAudio() {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return false;
       audioCtx = new AC();
+
       masterFilter = audioCtx.createBiquadFilter();
       masterFilter.type = "lowpass";
-      masterFilter.frequency.value = 1280;
-      masterFilter.Q.value = 0.7;
+      masterFilter.frequency.value = 680;
+      masterFilter.Q.value = 0.55;
 
       masterGain = audioCtx.createGain();
       masterGain.gain.value = 0.0001;
 
       const delay = audioCtx.createDelay();
-      delay.delayTime.value = 0.36;
+      delay.delayTime.value = 0.46;
       const fb = audioCtx.createGain();
-      fb.gain.value = 0.28;
+      fb.gain.value = 0.34;
       const wetLP = audioCtx.createBiquadFilter();
       wetLP.type = "lowpass";
-      wetLP.frequency.value = 880;
+      wetLP.frequency.value = 620;
       const wetGain = audioCtx.createGain();
-      wetGain.gain.value = 0.25;
+      wetGain.gain.value = 0.32;
 
       masterFilter.connect(masterGain);
       masterFilter.connect(delay);
@@ -511,19 +511,21 @@
       return true;
     }
 
-    function playNote(freq, start, dur, peak, type = "triangle") {
+    function playNote(freq, start, dur, peak, type = "sine") {
       if (!audioCtx || !masterFilter) return;
       const osc = audioCtx.createOscillator();
       const g = audioCtx.createGain();
       osc.type = type;
       osc.frequency.setValueAtTime(freq, start);
+
       g.gain.setValueAtTime(0.0001, start);
-      g.gain.linearRampToValueAtTime(peak, start + 0.08);
+      g.gain.linearRampToValueAtTime(peak, start + 0.28);
       g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
       osc.connect(g);
       g.connect(masterFilter);
       osc.start(start);
-      osc.stop(start + dur + 0.08);
+      osc.stop(start + dur + 0.12);
     }
 
     function playChord() {
@@ -532,21 +534,21 @@
       const chord = chords[chordIdx % chords.length];
       chordIdx++;
 
-      chord.forEach((f, i) => {
-        playNote(f, now + i * 0.095, 3.6, i === 0 ? 0.17 : 0.11, "triangle");
-        playNote(f * 0.5, now + 0.02, 3.8, i === 0 ? 0.12 : 0.0, "sine");
+      chord.slice(0, 3).forEach((f) => {
+        playNote(f * 0.5, now, 5.2, 0.06, "sine");
       });
 
-      const sparkle1 = chord[(chordIdx + 1) % chords.length] * 2;
-      const sparkle2 = chord[(chordIdx + 2) % chords.length] * 2;
-      playNote(sparkle1, now + 1.05, 1.9, 0.055, "sine");
-      playNote(sparkle2, now + 2.25, 1.8, 0.042, "sine");
+      const pattern = [0, 1, 2, 3, 2, 1];
+      pattern.forEach((idx, i) => {
+        const f = chord[idx % chord.length];
+        playNote(f, now + i * 0.58, 2.9, i === 0 ? 0.11 : 0.075, "sine");
+      });
     }
 
     function startMusicLoop() {
       clearInterval(musicInterval);
       playChord();
-      musicInterval = setInterval(playChord, 3800);
+      musicInterval = setInterval(playChord, 4400);
     }
 
     musicBtn.addEventListener("click", async () => {
@@ -557,7 +559,7 @@
         const now = audioCtx.currentTime;
         masterGain.gain.cancelScheduledValues(now);
         masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-        masterGain.gain.linearRampToValueAtTime(0.24, now + 0.45);
+        masterGain.gain.linearRampToValueAtTime(0.16, now + 0.85);
         musicBtn.classList.add("playing");
         musicBtn.setAttribute("aria-pressed", "true");
         musicLbl.textContent = "O‘chirish";
@@ -568,7 +570,7 @@
         const now = audioCtx.currentTime;
         masterGain.gain.cancelScheduledValues(now);
         masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-        masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.28);
+        masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.45);
         musicBtn.classList.remove("playing");
         musicBtn.setAttribute("aria-pressed", "false");
         musicLbl.textContent = "Musiqa";
@@ -580,6 +582,26 @@
       if (document.hidden) { clearInterval(musicInterval); audioCtx.suspend(); }
       else { audioCtx.resume().then(startMusicLoop); }
     });
+
+    (function () {
+      if (window.__softMusicBound) return;
+      window.__softMusicBound = true;
+      let userMutedAt = 0;
+
+      musicBtn.addEventListener("click", function () {
+        if (musicOn) userMutedAt = Date.now();
+        else userMutedAt = 0;
+      }, true);
+
+      function trySoftStart(e) {
+        if (e && e.target && e.target.closest("#musicBtn")) return;
+        if (Date.now() - userMutedAt < 400) return;
+        if (!musicOn) musicBtn.click();
+      }
+
+      document.addEventListener("pointerdown", trySoftStart, { passive: true });
+      document.addEventListener("touchstart", trySoftStart, { passive: true });
+    })();
 
     const themes = [
       { id: "aurora", label: "🌌 Aurora", meta: "#040914" },

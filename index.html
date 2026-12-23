@@ -551,29 +551,45 @@
       musicInterval = setInterval(playChord, 4400);
     }
 
-    musicBtn.addEventListener("click", async () => {
+    async function turnOnMusic() {
       if (!audioCtx && !initAudio()) { showToast("Bu brauzer musiqani qo‘llab-quvvatlamaydi"); return; }
+      musicOn = true;
+      if (audioCtx.state === "suspended") {
+        try { await audioCtx.resume(); } catch (_) {}
+      }
+      const now = audioCtx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+      masterGain.gain.linearRampToValueAtTime(0.16, now + 0.65);
+      musicBtn.classList.add("playing");
+      musicBtn.setAttribute("aria-pressed", "true");
+      musicLbl.textContent = "O‘chirish";
+      startMusicLoop();
+    }
+
+    function turnOffMusic() {
+      musicOn = false;
+      clearInterval(musicInterval);
+      if (audioCtx && masterGain) {
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.4);
+      }
+      musicBtn.classList.remove("playing");
+      musicBtn.setAttribute("aria-pressed", "false");
+      musicLbl.textContent = "Musiqa";
+    }
+
+    let userMutedAt = 0;
+
+    musicBtn.addEventListener("click", async () => {
       if (!musicOn) {
-        musicOn = true;
-        if (audioCtx.state === "suspended") await audioCtx.resume();
-        const now = audioCtx.currentTime;
-        masterGain.gain.cancelScheduledValues(now);
-        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-        masterGain.gain.linearRampToValueAtTime(0.16, now + 0.85);
-        musicBtn.classList.add("playing");
-        musicBtn.setAttribute("aria-pressed", "true");
-        musicLbl.textContent = "O‘chirish";
-        startMusicLoop();
+        userMutedAt = 0;
+        await turnOnMusic();
       } else {
-        musicOn = false;
-        clearInterval(musicInterval);
-        const now = audioCtx.currentTime;
-        masterGain.gain.cancelScheduledValues(now);
-        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-        masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.45);
-        musicBtn.classList.remove("playing");
-        musicBtn.setAttribute("aria-pressed", "false");
-        musicLbl.textContent = "Musiqa";
+        userMutedAt = Date.now();
+        turnOffMusic();
       }
     });
 
@@ -586,21 +602,16 @@
     (function () {
       if (window.__softMusicBound) return;
       window.__softMusicBound = true;
-      let userMutedAt = 0;
 
-      musicBtn.addEventListener("click", function () {
-        if (musicOn) userMutedAt = Date.now();
-        else userMutedAt = 0;
-      }, true);
-
-      function trySoftStart(e) {
+      async function softUnlock(e) {
         if (e && e.target && e.target.closest("#musicBtn")) return;
-        if (Date.now() - userMutedAt < 400) return;
-        if (!musicOn) musicBtn.click();
+        if (Date.now() - userMutedAt < 500 || musicOn) return;
+        await turnOnMusic();
       }
 
-      document.addEventListener("pointerdown", trySoftStart, { passive: true });
-      document.addEventListener("touchstart", trySoftStart, { passive: true });
+      ["pointerdown", "touchstart", "click"].forEach((ev) => {
+        document.addEventListener(ev, softUnlock, { passive: true });
+      });
     })();
 
     const themes = [

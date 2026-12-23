@@ -113,10 +113,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
-      min-height: 100%;
-      width: 100%;
-    }
+    html, body { min-height: 100%; width: 100%; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
@@ -131,769 +128,160 @@
       transition: background 0.5s ease, color 0.35s ease;
     }
 
-    #bgCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .grain {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0.045;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    .vignette {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.42) 100%);
-    }
-
-    body[data-theme="dawn"] .vignette {
-      background: radial-gradient(circle at 50% 45%, transparent 55%, rgba(65, 28, 52, 0.22) 100%);
-    }
+    #bgCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .grain { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.045; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .vignette { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.42) 100%); }
+    body[data-theme="dawn"] .vignette { background: radial-gradient(circle at 50% 45%, transparent 55%, rgba(65, 28, 52, 0.22) 100%); }
 
     .fab {
-      position: fixed;
-      top: 12px;
-      z-index: 20;
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--card-border);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 99px;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      position: fixed; top: 12px; z-index: 20;
+      background: var(--card-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border); color: var(--text); font-family: inherit;
+      font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 99px; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); display: inline-flex; align-items: center; gap: 6px;
       transition: transform 0.16s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-
     .fab:active { transform: scale(0.95); }
     .theme-fab { right: 12px; }
     .music-fab { left: 12px; }
-
-    .music-fab.playing {
-      border-color: var(--eyebrow);
-      box-shadow: 0 0 0 2px rgba(103, 232, 249, 0.22), 0 8px 24px rgba(0, 0, 0, 0.28);
-    }
-
-    .music-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 11px;
-    }
-
-    .music-bars i {
-      display: block;
-      width: 2px;
-      height: 4px;
-      border-radius: 2px;
-      background: currentColor;
-      opacity: 0.65;
-    }
-
-    .music-fab.playing .music-bars i {
-      opacity: 1;
-      background: var(--eyebrow);
-      animation: barPulse 0.9s ease-in-out infinite alternate;
-    }
-
+    .music-fab.playing { border-color: var(--eyebrow); box-shadow: 0 0 0 2px rgba(103, 232, 249, 0.22), 0 8px 24px rgba(0, 0, 0, 0.28); }
+    .music-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+    .music-bars i { display: block; width: 2px; height: 4px; border-radius: 2px; background: currentColor; opacity: 0.65; }
+    .music-fab.playing .music-bars i { opacity: 1; background: var(--eyebrow); animation: barPulse 0.9s ease-in-out infinite alternate; }
     .music-fab.playing .music-bars i:nth-child(2) { animation-delay: 0.22s; }
     .music-fab.playing .music-bars i:nth-child(3) { animation-delay: 0.44s; }
-
-    @keyframes barPulse {
-      from { height: 3px; }
-      to { height: 11px; }
-    }
+    @keyframes barPulse { from { height: 3px; } to { height: 11px; } }
 
     .toast {
-      position: fixed;
-      top: 52px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-16px);
-      z-index: 30;
-      background: rgba(15, 23, 42, 0.9);
-      color: #ecfdf5;
-      border: 1px solid rgba(110, 231, 183, 0.45);
-      padding: 8px 16px;
-      border-radius: 99px;
-      font-size: 12.5px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.26s ease, transform 0.26s ease;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      white-space: nowrap;
+      position: fixed; top: 52px; left: 50%; transform: translateX(-50%) translateY(-16px); z-index: 30;
+      background: rgba(15, 23, 42, 0.9); color: #ecfdf5; border: 1px solid rgba(110, 231, 183, 0.45);
+      padding: 8px 16px; border-radius: 99px; font-size: 12.5px; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: opacity 0.26s ease, transform 0.26s ease; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); white-space: nowrap;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .card {
-      position: relative;
-      z-index: 5;
-      margin: auto;
-      width: 100%;
-      max-width: 424px;
-      background: var(--card-bg);
-      backdrop-filter: blur(26px) saturate(1.18);
-      -webkit-backdrop-filter: blur(26px) saturate(1.18);
-      border-radius: 28px;
-      padding: 22px 18px 22px;
-      border: 1px solid var(--card-border);
-      box-shadow: var(--card-shadow);
+      position: relative; z-index: 5; margin: auto; width: 100%; max-width: 424px;
+      background: var(--card-bg); backdrop-filter: blur(26px) saturate(1.18); -webkit-backdrop-filter: blur(26px) saturate(1.18);
+      border-radius: 28px; padding: 22px 18px 22px; border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
       transition: background 0.35s ease, border-color 0.35s ease;
     }
 
-    .step {
-      display: none;
-      animation: fadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .step.active {
-      display: block;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
+    .step { display: none; animation: fadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+    .step.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .center { text-align: center; }
 
-    .hero-emoji {
-      display: block;
-      width: fit-content;
-      margin: 2px auto 11px;
-      font-size: 52px;
-      line-height: 1;
-      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
-      animation: floatIcon 3.2s ease-in-out infinite;
-    }
+    .hero-emoji { display: block; width: fit-content; margin: 2px auto 11px; font-size: 52px; line-height: 1; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35)); animation: floatIcon 3.2s ease-in-out infinite; }
+    @keyframes floatIcon { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
-    @keyframes floatIcon {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
+    .eyebrow { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--eyebrow); font-weight: 800; margin-bottom: 5px; }
+    h1 { font-size: 22px; line-height: 1.26; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .desc { font-size: 13.5px; line-height: 1.46; color: var(--muted); margin-bottom: 14px; }
 
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--eyebrow);
-      font-weight: 800;
-      margin-bottom: 5px;
-    }
+    .section-label { font-size: 12.5px; font-weight: 700; color: var(--label); margin: 12px 0 7px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .section-label span.hint { font-weight: 500; font-size: 10.5px; color: var(--hint); }
 
-    h1 {
-      font-size: 22px;
-      line-height: 1.26;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .desc {
-      font-size: 13.5px;
-      line-height: 1.46;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .section-label {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--label);
-      margin: 12px 0 7px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-label span.hint {
-      font-weight: 500;
-      font-size: 10.5px;
-      color: var(--hint);
-    }
-
-    .saved-badge {
-      display: none;
-      margin-bottom: 10px;
-      padding: 7px 10px;
-      border-radius: 11px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(110, 231, 183, 0.32);
-      color: var(--ok);
-      font-size: 11.5px;
-      font-weight: 600;
-      text-align: center;
-    }
-
+    .saved-badge { display: none; margin-bottom: 10px; padding: 7px 10px; border-radius: 11px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(110, 231, 183, 0.32); color: var(--ok); font-size: 11.5px; font-weight: 600; text-align: center; }
     .saved-badge.show { display: block; }
 
-    button {
-      font-family: inherit;
-      border: none;
-      border-radius: 14px;
-      cursor: pointer;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
-    }
-
-    .btn-row {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      min-height: 62px;
-      margin-top: 8px;
-    }
-
-    .btn-primary {
-      background: var(--btn-grad);
-      color: #ffffff;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
-      font-size: 15px;
-      font-weight: 700;
-      padding: 13px 22px;
-      box-shadow: 0 10px 24px var(--btn-shadow);
-    }
-
+    button { font-family: inherit; border: none; border-radius: 14px; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.2s ease; }
+    .btn-row { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; min-height: 62px; margin-top: 8px; }
+    .btn-primary { background: var(--btn-grad); color: #ffffff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.24); font-size: 15px; font-weight: 700; padding: 13px 22px; box-shadow: 0 10px 24px var(--btn-shadow); }
     .btn-primary:active { transform: scale(0.97); }
     .btn-primary:disabled { opacity: 0.72; cursor: wait; }
+    .btn-primary.btn-locked { background: var(--chip-bg); border: 1px solid var(--chip-border); color: var(--muted); text-shadow: none; box-shadow: none; font-weight: 600; font-size: 13.5px; }
+    .btn-primary.ready-pulse { animation: readyGlow 2.2s ease-in-out infinite; }
+    @keyframes readyGlow { 0%, 100% { box-shadow: 0 8px 22px var(--btn-shadow); } 50% { box-shadow: 0 12px 32px var(--btn-shadow), 0 0 0 3px rgba(255, 255, 255, 0.16); } }
 
-    .btn-primary.btn-locked {
-      background: var(--chip-bg);
-      border: 1px solid var(--chip-border);
-      color: var(--muted);
-      text-shadow: none;
-      box-shadow: none;
-      font-weight: 600;
-      font-size: 13.5px;
-    }
+    #noBtn { background: var(--chip-bg); color: var(--chip-text); border: 1px solid var(--chip-border); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); font-size: 14.5px; font-weight: 600; padding: 13px 20px; white-space: nowrap; max-width: calc(100vw - 32px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); }
 
-    .btn-primary.ready-pulse {
-      animation: readyGlow 2.2s ease-in-out infinite;
-    }
+    .date-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; border-radius: 16px; padding: 2px; transition: box-shadow 0.25s ease; }
+    .date-chip { flex: 0 0 calc(33.333% - 5px); background: var(--chip-bg); border: 1px solid var(--chip-border); border-radius: 14px; padding: 9px 4px; color: var(--chip-text); text-align: center; display: flex; flex-direction: column; gap: 1px; }
+    .date-chip .d-tag { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--eyebrow); font-weight: 700; }
+    .date-chip .d-num { font-size: 20px; font-weight: 800; line-height: 1.12; }
+    .date-chip .d-mon { font-size: 10.5px; color: var(--muted); }
 
-    @keyframes readyGlow {
-      0%, 100% { box-shadow: 0 8px 22px var(--btn-shadow); }
-      50% { box-shadow: 0 12px 32px var(--btn-shadow), 0 0 0 3px rgba(255, 255, 255, 0.16); }
-    }
+    .date-chip.selected, .pill.selected, .opt-card.selected { background: var(--accent-sel); border-color: rgba(255, 255, 255, 0.65); color: #ffffff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22); box-shadow: 0 7px 18px var(--btn-shadow); }
+    .date-chip.selected .d-tag, .date-chip.selected .d-mon { color: rgba(255, 255, 255, 0.92); }
 
-    #noBtn {
-      background: var(--chip-bg);
-      color: var(--chip-text);
-      border: 1px solid var(--chip-border);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      font-size: 14.5px;
-      font-weight: 600;
-      padding: 13px 20px;
-      white-space: nowrap;
-      max-width: calc(100vw - 32px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-    }
+    .time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; border-radius: 14px; padding: 2px; transition: box-shadow 0.25s ease; }
+    .pill { background: var(--chip-bg); border: 1px solid var(--chip-border); border-radius: 12px; padding: 9px 7px; font-size: 13px; font-weight: 600; color: var(--chip-text); text-align: center; }
 
-    .date-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 7px;
-      border-radius: 16px;
-      padding: 2px;
-      transition: box-shadow 0.25s ease;
-    }
-
-    .date-chip {
-      flex: 0 0 calc(33.333% - 5px);
-      background: var(--chip-bg);
-      border: 1px solid var(--chip-border);
-      border-radius: 14px;
-      padding: 9px 4px;
-      color: var(--chip-text);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .date-chip .d-tag {
-      font-size: 9.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--eyebrow);
-      font-weight: 700;
-    }
-
-    .date-chip .d-num {
-      font-size: 20px;
-      font-weight: 800;
-      line-height: 1.12;
-    }
-
-    .date-chip .d-mon {
-      font-size: 10.5px;
-      color: var(--muted);
-    }
-
-    .date-chip.selected,
-    .pill.selected,
-    .opt-card.selected {
-      background: var(--accent-sel);
-      border-color: rgba(255, 255, 255, 0.65);
-      color: #ffffff;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
-      box-shadow: 0 7px 18px var(--btn-shadow);
-    }
-
-    .date-chip.selected .d-tag,
-    .date-chip.selected .d-mon {
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .time-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      border-radius: 14px;
-      padding: 2px;
-      transition: box-shadow 0.25s ease;
-    }
-
-    .pill {
-      background: var(--chip-bg);
-      border: 1px solid var(--chip-border);
-      border-radius: 12px;
-      padding: 9px 7px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--chip-text);
-      text-align: center;
-    }
-
-    .live-preview {
-      margin-top: 10px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      background: var(--chip-bg);
-      border: 1px dashed var(--chip-border);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
-      text-align: center;
-    }
-
+    .live-preview { margin-top: 10px; padding: 8px 12px; border-radius: 12px; background: var(--chip-bg); border: 1px dashed var(--chip-border); font-size: 12.5px; font-weight: 600; color: var(--muted); text-align: center; }
     .live-preview b { color: var(--text); }
     .live-preview .past-warn { color: var(--err); font-weight: 700; display: block; margin-top: 2px; font-size: 11.5px; }
 
-    .option-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      border-radius: 14px;
-      padding: 2px;
-      transition: box-shadow 0.25s ease;
-    }
+    .option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; border-radius: 14px; padding: 2px; transition: box-shadow 0.25s ease; }
+    .opt-card { background: var(--chip-bg); border: 1px solid var(--chip-border); border-radius: 12px; padding: 9px 9px; font-size: 12.5px; font-weight: 600; color: var(--chip-text); text-align: left; display: flex; align-items: center; gap: 6px; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-wrap .pill { padding: 7px 11px; font-size: 11.5px; border-radius: 99px; }
 
-    .opt-card {
-      background: var(--chip-bg);
-      border: 1px solid var(--chip-border);
-      border-radius: 12px;
-      padding: 9px 9px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--chip-text);
-      text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    input[type="text"], input[type="tel"], input[type="time"], textarea {
+      width: 100%; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 12px;
+      padding: 10px 12px; font-size: 16px; font-family: inherit; color: var(--input-color); outline: none; margin-top: 6px;
+      color-scheme: var(--scheme); transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
+    input::placeholder, textarea::placeholder { color: var(--placeholder); font-size: 13px; }
+    input:focus, textarea:focus { border-color: var(--eyebrow); box-shadow: 0 0 0 2px rgba(103, 232, 249, 0.18); }
+    textarea { resize: none; min-height: 62px; }
 
-    .chip-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .contact-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .need-highlight { box-shadow: 0 0 0 2px var(--err); animation: shakeX 0.35s ease; }
+    @keyframes shakeX { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    .error-msg { color: var(--err); font-size: 12px; font-weight: 600; margin-top: 7px; min-height: 16px; text-align: center; }
 
-    .chip-wrap .pill {
-      padding: 7px 11px;
-      font-size: 11.5px;
-      border-radius: 99px;
-    }
+    .nav-row { display: flex; gap: 9px; margin-top: 8px; }
+    .btn-ghost { background: var(--ghost-bg); border: 1px solid var(--chip-border); color: var(--chip-text); font-size: 13.5px; font-weight: 600; padding: 12px 14px; white-space: nowrap; }
+    .nav-row .btn-primary { flex: 1; padding: 12px 14px; }
 
-    input[type="text"],
-    input[type="tel"],
-    input[type="time"],
-    textarea {
-      width: 100%;
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 16px;
-      font-family: inherit;
-      color: var(--input-color);
-      outline: none;
-      margin-top: 6px;
-      color-scheme: var(--scheme);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
+    .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 99px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(110, 231, 183, 0.36); color: var(--ok); font-size: 12px; font-weight: 700; margin-bottom: 10px; }
 
-    input::placeholder,
-    textarea::placeholder {
-      color: var(--placeholder);
-      font-size: 13px;
-    }
-
-    input:focus,
-    textarea:focus {
-      border-color: var(--eyebrow);
-      box-shadow: 0 0 0 2px rgba(103, 232, 249, 0.18);
-    }
-
-    textarea {
-      resize: none;
-      min-height: 62px;
-    }
-
-    .contact-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .need-highlight {
-      box-shadow: 0 0 0 2px var(--err);
-      animation: shakeX 0.35s ease;
-    }
-
-    @keyframes shakeX {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
-    }
-
-    .error-msg {
-      color: var(--err);
-      font-size: 12px;
-      font-weight: 600;
-      margin-top: 7px;
-      min-height: 16px;
-      text-align: center;
-    }
-
-    .nav-row {
-      display: flex;
-      gap: 9px;
-      margin-top: 8px;
-    }
-
-    .btn-ghost {
-      background: var(--ghost-bg);
-      border: 1px solid var(--chip-border);
-      color: var(--chip-text);
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 12px 14px;
-      white-space: nowrap;
-    }
-
-    .nav-row .btn-primary {
-      flex: 1;
-      padding: 12px 14px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 13px;
-      border-radius: 99px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(110, 231, 183, 0.36);
-      color: var(--ok);
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .countdown-box {
-      margin: 8px 0 12px;
-      padding: 12px 11px 11px;
-      border-radius: 18px;
-      background: var(--cd-bg);
-      border: 1px solid var(--ticket-border);
-    }
-
-    .cd-title {
-      font-size: 10px;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: var(--eyebrow);
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .cd-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-    }
-
-    .cd-item {
-      background: var(--cd-item-bg);
-      border: 1px solid var(--chip-border);
-      border-radius: 12px;
-      padding: 8px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .cd-item span {
-      font-size: 21px;
-      font-weight: 800;
-      line-height: 1.05;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .cd-item small {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .cd-done {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--ok);
-      padding: 6px 0 2px;
-    }
+    .countdown-box { margin: 8px 0 12px; padding: 12px 11px 11px; border-radius: 18px; background: var(--cd-bg); border: 1px solid var(--ticket-border); }
+    .cd-title { font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--eyebrow); font-weight: 800; margin-bottom: 8px; }
+    .cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .cd-item { background: var(--cd-item-bg); border: 1px solid var(--chip-border); border-radius: 12px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .cd-item span { font-size: 21px; font-weight: 800; line-height: 1.05; color: var(--text); font-variant-numeric: tabular-nums; }
+    .cd-item small { font-size: 10px; font-weight: 600; color: var(--muted); }
+    .cd-done { font-size: 15px; font-weight: 800; color: var(--ok); padding: 6px 0 2px; }
 
     .ticket {
-      --cut-y: 66%;
-      position: relative;
-      margin: 10px 0 12px;
-      border-radius: 20px;
-      background: var(--ticket-bg);
-      border: 1.5px solid var(--ticket-border);
-      text-align: left;
-      overflow: hidden;
-      -webkit-mask-image:
-        radial-gradient(circle 11px at 0 var(--cut-y), transparent 10.5px, #000 11px),
-        radial-gradient(circle 11px at 100% var(--cut-y), transparent 10.5px, #000 11px);
+      --cut-y: 66%; position: relative; margin: 10px 0 12px; border-radius: 20px; background: var(--ticket-bg);
+      border: 1.5px solid var(--ticket-border); text-align: left; overflow: hidden;
+      -webkit-mask-image: radial-gradient(circle 11px at 0 var(--cut-y), transparent 10.5px, #000 11px), radial-gradient(circle 11px at 100% var(--cut-y), transparent 10.5px, #000 11px);
       -webkit-mask-composite: source-in;
-      mask-image:
-        radial-gradient(circle 11px at 0 var(--cut-y), transparent 10.5px, #000 11px),
-        radial-gradient(circle 11px at 100% var(--cut-y), transparent 10.5px, #000 11px);
+      mask-image: radial-gradient(circle 11px at 0 var(--cut-y), transparent 10.5px, #000 11px), radial-gradient(circle 11px at 100% var(--cut-y), transparent 10.5px, #000 11px);
       mask-composite: intersect;
     }
+    .ticket-top { padding: 14px 14px 6px; }
+    .ticket-head { font-size: 11px; letter-spacing: 1.25px; text-transform: uppercase; color: var(--eyebrow); font-weight: 800; padding-bottom: 8px; margin-bottom: 5px; border-bottom: 1px dashed var(--ticket-border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .ticket-head #ticketTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ticket-row { padding: 7px 0; border-bottom: 1px solid var(--ticket-line); font-size: 13.5px; line-height: 1.42; color: var(--text); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .ticket-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .ticket-row b { color: var(--eyebrow); font-weight: 700; display: block; font-size: 10px; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.45px; }
+    .edit-mini { background: var(--chip-bg); border: 1px solid var(--chip-border); color: var(--muted); font-size: 10.5px; font-weight: 600; padding: 4px 8px; border-radius: 8px; flex-shrink: 0; margin-top: 2px; }
 
-    .ticket-top {
-      padding: 14px 14px 6px;
-    }
-
-    .ticket-head {
-      font-size: 11px;
-      letter-spacing: 1.25px;
-      text-transform: uppercase;
-      color: var(--eyebrow);
-      font-weight: 800;
-      padding-bottom: 8px;
-      margin-bottom: 5px;
-      border-bottom: 1px dashed var(--ticket-border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .ticket-head #ticketTitle {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .ticket-row {
-      padding: 7px 0;
-      border-bottom: 1px solid var(--ticket-line);
-      font-size: 13.5px;
-      line-height: 1.42;
-      color: var(--text);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .ticket-row:last-child {
-      border-bottom: none;
-      padding-bottom: 2px;
-    }
-
-    .ticket-row b {
-      color: var(--eyebrow);
-      font-weight: 700;
-      display: block;
-      font-size: 10px;
-      margin-bottom: 2px;
-      text-transform: uppercase;
-      letter-spacing: 0.45px;
-    }
-
-    .edit-mini {
-      background: var(--chip-bg);
-      border: 1px solid var(--chip-border);
-      color: var(--muted);
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 4px 8px;
-      border-radius: 8px;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .ticket-perf {
-      position: relative;
-      height: 22px;
-      display: flex;
-      align-items: center;
-      padding: 0 18px;
-    }
-
-    .perf-line {
-      width: 100%;
-      border-top: 1.5px dashed var(--ticket-border);
-    }
-
-    .ticket-perf::before,
-    .ticket-perf::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 1.5px solid var(--ticket-border);
-      transform: translateY(-50%);
-      pointer-events: none;
-    }
-
+    .ticket-perf { position: relative; height: 22px; display: flex; align-items: center; padding: 0 18px; }
+    .perf-line { width: 100%; border-top: 1.5px dashed var(--ticket-border); }
+    .ticket-perf::before, .ticket-perf::after { content: ""; position: absolute; top: 50%; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--ticket-border); transform: translateY(-50%); pointer-events: none; }
     .ticket-perf::before { left: -12px; }
     .ticket-perf::after { right: -12px; }
 
-    .ticket-stub {
-      padding: 4px 14px 13px;
-      text-align: center;
-    }
+    .ticket-stub { padding: 4px 14px 13px; text-align: center; }
+    .smart-tip { background: var(--tip-bg); border: 1px solid var(--ticket-line); border-radius: 11px; padding: 8px 10px; font-size: 12px; line-height: 1.42; color: var(--muted); margin-bottom: 11px; }
+    .smart-tip p + p { margin-top: 6px; }
 
-    .smart-tip {
-      background: var(--tip-bg);
-      border: 1px solid var(--ticket-line);
-      border-radius: 11px;
-      padding: 8px 10px;
-      font-size: 12px;
-      line-height: 1.42;
-      color: var(--muted);
-      margin-bottom: 11px;
-    }
+    .barcode-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text); }
+    .barcode-svg { width: 100%; max-width: 230px; height: 30px; opacity: 0.72; }
+    .barcode-meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; letter-spacing: 1.6px; color: var(--hint); font-weight: 700; }
 
-    .smart-tip p + p {
-      margin-top: 3px;
-    }
+    .final-actions { display: flex; flex-direction: column; gap: 8px; }
+    .btn-cal { width: 100%; padding: 12px 14px; font-size: 14px; }
+    .final-links { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .final-links .btn-ghost { flex: 1; padding: 10px 8px; font-size: 12.5px; text-align: center; text-decoration: none; border-radius: 14px; display: inline-flex; justify-content: center; align-items: center; }
 
-    .barcode-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      color: var(--text);
-    }
-
-    .barcode-svg {
-      width: 100%;
-      max-width: 230px;
-      height: 30px;
-      opacity: 0.72;
-    }
-
-    .barcode-meta {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10px;
-      letter-spacing: 1.6px;
-      color: var(--hint);
-      font-weight: 700;
-    }
-
-    .final-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .btn-cal {
-      width: 100%;
-      padding: 12px 14px;
-      font-size: 14px;
-    }
-
-    .final-links {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .final-links .btn-ghost {
-      flex: 1;
-      padding: 10px 8px;
-      font-size: 12.5px;
-      text-align: center;
-      text-decoration: none;
-      border-radius: 14px;
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .heart-burst {
-      position: fixed;
-      font-size: 22px;
-      pointer-events: none;
-      z-index: 999;
-      animation: riseUp 2.3s ease-out forwards;
-    }
-
-    @keyframes riseUp {
-      0% { transform: translateY(0) scale(0.65) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(-82vh) scale(1.4) rotate(32deg); opacity: 0; }
-    }
+    .heart-burst { position: fixed; font-size: 22px; pointer-events: none; z-index: 999; animation: riseUp 2.3s ease-out forwards; }
+    @keyframes riseUp { 0% { transform: translateY(0) scale(0.65) rotate(0deg); opacity: 1; } 100% { transform: translateY(-82vh) scale(1.4) rotate(32deg); opacity: 0; } }
 
     @media (max-height: 700px) {
       .card { padding: 16px 14px 18px; }
@@ -1065,8 +453,7 @@
   <script>
     // === ASOSIY SOZLAMALAR ===
     const START_OFFSET_DAYS = 1; // Bugundan +1 kun (masalan, 24 -> 25)
-    const STEP_DAYS = 5;         // Har bir keyingi sana orasidagi farq (5 kun)
-    const DATE_COUNT = 5;        // Ko'rsatiladigan sanalar soni (masalan, 25, 30, 4, 9, 14)
+    const DAYS_AHEAD = 5;        // Ketma-ket 6 kun: 25, 26, 27, 28, 29, 30
     const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw9rcsiNlNFQTeng36MNuQ4gKMgrhk8OdGJ5fpu5iQel29N0r_2aN5t_MPcHrmFfrxU/exec";
     const urlParams = new URLSearchParams(window.location.search);
     const SENDER_KEY = urlParams.get("k") || "";
@@ -1082,12 +469,7 @@
 
     const musicBtn = document.getElementById("musicBtn");
     const musicLbl = document.getElementById("musicLbl");
-    let audioCtx = null;
-    let masterGain = null;
-    let masterFilter = null;
-    let musicInterval = null;
-    let musicOn = false;
-    let chordIdx = 0;
+    let audioCtx = null, masterGain = null, masterFilter = null, musicInterval = null, musicOn = false, chordIdx = 0;
 
     const chords = [
       [174.61, 220.00, 261.63, 329.63],
@@ -1168,10 +550,7 @@
     }
 
     musicBtn.addEventListener("click", async () => {
-      if (!audioCtx && !initAudio()) {
-        showToast("Bu brauzer musiqani qo‘llab-quvvatlamaydi");
-        return;
-      }
+      if (!audioCtx && !initAudio()) { showToast("Bu brauzer musiqani qo‘llab-quvvatlamaydi"); return; }
       if (!musicOn) {
         musicOn = true;
         if (audioCtx.state === "suspended") await audioCtx.resume();
@@ -1198,12 +577,8 @@
 
     document.addEventListener("visibilitychange", () => {
       if (!audioCtx || !musicOn) return;
-      if (document.hidden) {
-        clearInterval(musicInterval);
-        audioCtx.suspend();
-      } else {
-        audioCtx.resume().then(startMusicLoop);
-      }
+      if (document.hidden) { clearInterval(musicInterval); audioCtx.suspend(); }
+      else { audioCtx.resume().then(startMusicLoop); }
     });
 
     const themes = [
@@ -1217,24 +592,15 @@
 
     const canvas = document.getElementById("bgCanvas");
     const ctx = canvas.getContext("2d");
-    let w = window.innerWidth;
-    let h = window.innerHeight;
-    let ptrX = 0, ptrY = 0, curX = 0, curY = 0;
+    let w = window.innerWidth, h = window.innerHeight, ptrX = 0, ptrY = 0, curX = 0, curY = 0;
 
     const auroraBgCache = document.createElement("canvas");
     const dawnBgCache = document.createElement("canvas");
 
-    let stars = [];
-    let meteors = [];
-    let bokehOrbs = [];
-    let clouds = [];
-    let sparks = [];
-    let mountainFar = [];
-    let mountainNear = [];
+    let stars = [], meteors = [], bokehOrbs = [], clouds = [], sparks = [], mountainFar = [], mountainNear = [];
 
     function buildMountains(width, height) {
-      mountainFar = [];
-      mountainNear = [];
+      mountainFar = []; mountainNear = [];
       const segs = 28;
       for (let i = 0; i <= segs; i++) {
         const t = i / segs;
@@ -1247,104 +613,60 @@
     }
 
     function buildCaches() {
-      auroraBgCache.width = w;
-      auroraBgCache.height = h;
+      auroraBgCache.width = w; auroraBgCache.height = h;
       const aCtx = auroraBgCache.getContext("2d");
       const sky = aCtx.createLinearGradient(0, 0, 0, h);
-      sky.addColorStop(0, "#02040a");
-      sky.addColorStop(0.35, "#051024");
-      sky.addColorStop(0.72, "#072033");
-      sky.addColorStop(1, "#030b14");
-      aCtx.fillStyle = sky;
-      aCtx.fillRect(0, 0, w, h);
+      sky.addColorStop(0, "#02040a"); sky.addColorStop(0.35, "#051024"); sky.addColorStop(0.72, "#072033"); sky.addColorStop(1, "#030b14");
+      aCtx.fillStyle = sky; aCtx.fillRect(0, 0, w, h);
 
-      aCtx.save();
-      aCtx.translate(w * 0.5, h * 0.36);
-      aCtx.rotate(-0.38);
+      aCtx.save(); aCtx.translate(w * 0.5, h * 0.36); aCtx.rotate(-0.38);
       for (let i = 0; i < 6; i++) {
-        const nx = (i - 2.5) * w * 0.14;
-        const ny = Math.sin(i * 1.4) * h * 0.06;
-        const r = Math.max(w, h) * 0.34;
+        const nx = (i - 2.5) * w * 0.14, ny = Math.sin(i * 1.4) * h * 0.06, r = Math.max(w, h) * 0.34;
         const g = aCtx.createRadialGradient(nx, ny, 0, nx, ny, r);
         g.addColorStop(0, i % 2 === 0 ? "rgba(56, 189, 248, 0.07)" : "rgba(139, 92, 246, 0.065)");
-        g.addColorStop(0.5, "rgba(16, 185, 129, 0.025)");
-        g.addColorStop(1, "rgba(0,0,0,0)");
-        aCtx.fillStyle = g;
-        aCtx.beginPath();
-        aCtx.arc(nx, ny, r, 0, Math.PI * 2);
-        aCtx.fill();
+        g.addColorStop(0.5, "rgba(16, 185, 129, 0.025)"); g.addColorStop(1, "rgba(0,0,0,0)");
+        aCtx.fillStyle = g; aCtx.beginPath(); aCtx.arc(nx, ny, r, 0, Math.PI * 2); aCtx.fill();
       }
       aCtx.restore();
 
-      dawnBgCache.width = w;
-      dawnBgCache.height = h;
+      dawnBgCache.width = w; dawnBgCache.height = h;
       const dCtx = dawnBgCache.getContext("2d");
       const dSky = dCtx.createLinearGradient(0, 0, 0, h);
-      dSky.addColorStop(0, "#5c4d7d");
-      dSky.addColorStop(0.3, "#b77e9f");
-      dSky.addColorStop(0.62, "#f2b6a0");
-      dSky.addColorStop(0.86, "#fde4cf");
-      dSky.addColorStop(1, "#fff2e6");
-      dCtx.fillStyle = dSky;
-      dCtx.fillRect(0, 0, w, h);
+      dSky.addColorStop(0, "#5c4d7d"); dSky.addColorStop(0.3, "#b77e9f"); dSky.addColorStop(0.62, "#f2b6a0"); dSky.addColorStop(0.86, "#fde4cf"); dSky.addColorStop(1, "#fff2e6");
+      dCtx.fillStyle = dSky; dCtx.fillRect(0, 0, w, h);
 
       const sun = dCtx.createRadialGradient(w * 0.5, h * 0.78, 0, w * 0.5, h * 0.78, Math.max(w, h) * 0.65);
-      sun.addColorStop(0, "rgba(255, 250, 224, 0.75)");
-      sun.addColorStop(0.35, "rgba(255, 204, 165, 0.35)");
-      sun.addColorStop(1, "rgba(255, 180, 160, 0)");
-      dCtx.fillStyle = sun;
-      dCtx.fillRect(0, 0, w, h);
+      sun.addColorStop(0, "rgba(255, 250, 224, 0.75)"); sun.addColorStop(0.35, "rgba(255, 204, 165, 0.35)"); sun.addColorStop(1, "rgba(255, 180, 160, 0)");
+      dCtx.fillStyle = sun; dCtx.fillRect(0, 0, w, h);
     }
 
     function initScene() {
       const starColors = ["#ffffff", "#dbeafe", "#fef3c7", "#e0f2fe", "#fce7f3"];
       const count = Math.min(130, Math.floor((w * h) / 7200) + 55);
       stars = Array.from({ length: count }, (_, idx) => ({
-        x: Math.random() * (w + 60) - 30,
-        y: Math.random() * h * 0.88,
+        x: Math.random() * (w + 60) - 30, y: Math.random() * h * 0.88,
         r: idx < 7 ? Math.random() * 1.1 + 1.8 : Math.random() * 1.3 + 0.4,
-        phase: Math.random() * Math.PI * 2,
-        twinkle: Math.random() * 0.028 + 0.008,
-        color: starColors[Math.floor(Math.random() * starColors.length)],
-        bright: idx < 7,
-        depth: Math.random() * 0.8 + 0.25
+        phase: Math.random() * Math.PI * 2, twinkle: Math.random() * 0.028 + 0.008,
+        color: starColors[Math.floor(Math.random() * starColors.length)], bright: idx < 7, depth: Math.random() * 0.8 + 0.25
       }));
 
-      const bokehPalette = [
-        [255, 209, 102],
-        [244, 162, 97],
-        [231, 111, 81],
-        [255, 232, 186],
-        [217, 70, 95],
-        [251, 191, 36]
-      ];
+      const bokehPalette = [[255,209,102],[244,162,97],[231,111,81],[255,232,186],[217,70,95],[251,191,36]];
       bokehOrbs = Array.from({ length: 34 }, () => {
         const depth = Math.random() * 0.95 + 0.25;
         const c = bokehPalette[Math.floor(Math.random() * bokehPalette.length)];
         return {
-          x: Math.random() * (w + 140) - 70,
-          y: Math.random() * (h + 140) - 70,
+          x: Math.random() * (w + 140) - 70, y: Math.random() * (h + 140) - 70,
           r: (Math.random() * 38 + 16) * (0.45 + depth * 0.9),
-          vx: (Math.random() - 0.5) * 0.25 * depth,
-          vy: -(Math.random() * 0.22 + 0.05) * depth,
-          phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.015 + 0.005,
-          depth,
-          color: c,
-          alpha: 0.08 + (1.2 - depth) * 0.14
+          vx: (Math.random() - 0.5) * 0.25 * depth, vy: -(Math.random() * 0.22 + 0.05) * depth,
+          phase: Math.random() * Math.PI * 2, speed: Math.random() * 0.015 + 0.005,
+          depth, color: c, alpha: 0.08 + (1.2 - depth) * 0.14
         };
       });
 
       clouds = Array.from({ length: 7 }, (_, i) => ({
-        x: (i / 7) * (w + 300) - 150,
-        y: h * (0.14 + Math.random() * 0.55),
-        scale: Math.random() * 0.7 + 0.75,
-        speed: Math.random() * 0.18 + 0.06,
-        puffs: Array.from({ length: 5 }, (__, j) => ({
-          ox: (j - 2) * 58 + (Math.random() - 0.5) * 20,
-          oy: (Math.random() - 0.5) * 22,
-          r: Math.random() * 45 + 52
-        }))
+        x: (i / 7) * (w + 300) - 150, y: h * (0.14 + Math.random() * 0.55),
+        scale: Math.random() * 0.7 + 0.75, speed: Math.random() * 0.18 + 0.06,
+        puffs: Array.from({ length: 5 }, (__, j) => ({ ox: (j - 2) * 58 + (Math.random() - 0.5) * 20, oy: (Math.random() - 0.5) * 22, r: Math.random() * 45 + 52 }))
       }));
 
       buildMountains(w, h);
@@ -1360,310 +682,166 @@
     }
 
     function resize() {
-      w = window.innerWidth;
-      h = window.innerHeight;
+      w = window.innerWidth; h = window.innerHeight;
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
+      canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initScene();
-      updateTicketMask();
+      initScene(); updateTicketMask();
     }
     resize();
     window.addEventListener("resize", resize);
-
-    window.addEventListener("pointermove", (e) => {
-      ptrX = (e.clientX / w - 0.5) * 2;
-      ptrY = (e.clientY / h - 0.5) * 2;
-    }, { passive: true });
+    window.addEventListener("pointermove", (e) => { ptrX = (e.clientX / w - 0.5) * 2; ptrY = (e.clientY / h - 0.5) * 2; }, { passive: true });
 
     function spawnSparks(x, y, count = 10) {
       const id = themes[themeIndex].id;
-      const pal = id === "bokeh"
-        ? ["#fde047", "#f59e0b", "#fb7185", "#fff7ed"]
-        : id === "dawn"
-          ? ["#be185d", "#a855f7", "#ffffff", "#fed7aa"]
-          : ["#67e8f9", "#34d399", "#a78bfa", "#ffffff"];
+      const pal = id === "bokeh" ? ["#fde047","#f59e0b","#fb7185","#fff7ed"] : id === "dawn" ? ["#be185d","#a855f7","#ffffff","#fed7aa"] : ["#67e8f9","#34d399","#a78bfa","#ffffff"];
       for (let i = 0; i < count; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const spd = Math.random() * 2.2 + 0.7;
-        sparks.push({
-          x, y,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd,
-          life: 1,
-          size: Math.random() * 2.8 + 1.2,
-          color: pal[Math.floor(Math.random() * pal.length)]
-        });
+        const ang = Math.random() * Math.PI * 2, spd = Math.random() * 2.2 + 0.7;
+        sparks.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, size: Math.random() * 2.8 + 1.2, color: pal[Math.floor(Math.random() * pal.length)] });
       }
     }
-
     document.addEventListener("pointerdown", (e) => spawnSparks(e.clientX, e.clientY, 8));
 
     themeBtn.addEventListener("click", () => {
       themeIndex = (themeIndex + 1) % themes.length;
       const t = themes[themeIndex];
-      document.body.dataset.theme = t.id;
-      themeBtn.textContent = t.label;
-      metaTheme.setAttribute("content", t.meta);
+      document.body.dataset.theme = t.id; themeBtn.textContent = t.label; metaTheme.setAttribute("content", t.meta);
       const r = themeBtn.getBoundingClientRect();
       spawnSparks(r.left + r.width / 2, r.top + r.height / 2, 16);
     });
 
     function drawAuroraCurtain(t, baseY, amp, freq, heightFactor, cTop, cMid, cBot, speed) {
       const step = w < 520 ? 12 : 10;
-      ctx.save();
-      ctx.globalCompositeOperation = "lighter";
+      ctx.save(); ctx.globalCompositeOperation = "lighter";
       for (let x = -20; x <= w + 20; x += step) {
-        const n1 = Math.sin(x * freq + t * speed);
-        const n2 = Math.sin(x * freq * 2.1 - t * speed * 1.45 + 1.2);
+        const n1 = Math.sin(x * freq + t * speed), n2 = Math.sin(x * freq * 2.1 - t * speed * 1.45 + 1.2);
         const waveY = baseY + n1 * amp + n2 * (amp * 0.48);
         const fold = Math.max(0, 0.5 + 0.5 * Math.sin(x * freq * 3.1 + t * speed * 1.9));
         const rayH = h * heightFactor * (0.58 + 0.55 * fold);
-
         const alpha = 0.04 + 0.085 * fold;
         const grad = ctx.createLinearGradient(x, waveY - rayH, x, waveY + rayH * 0.25);
-        grad.addColorStop(0, "rgba(0,0,0,0)");
-        grad.addColorStop(0.32, `rgba(${cTop}, ${(alpha * 0.72).toFixed(3)})`);
-        grad.addColorStop(0.68, `rgba(${cMid}, ${(alpha * 1.15).toFixed(3)})`);
-        grad.addColorStop(0.9, `rgba(${cBot}, ${(alpha * 0.85).toFixed(3)})`);
+        grad.addColorStop(0, "rgba(0,0,0,0)"); grad.addColorStop(0.32, `rgba(${cTop}, ${(alpha * 0.72).toFixed(3)})`);
+        grad.addColorStop(0.68, `rgba(${cMid}, ${(alpha * 1.15).toFixed(3)})`); grad.addColorStop(0.9, `rgba(${cBot}, ${(alpha * 0.85).toFixed(3)})`);
         grad.addColorStop(1, "rgba(0,0,0,0)");
-
-        ctx.fillStyle = grad;
-        ctx.fillRect(x, waveY - rayH, step + 3, rayH * 1.25);
+        ctx.fillStyle = grad; ctx.fillRect(x, waveY - rayH, step + 3, rayH * 1.25);
       }
       ctx.restore();
     }
 
     function drawMountainLayer(pts, fill, ox, oy) {
-      ctx.beginPath();
-      ctx.moveTo(-60, h + 40);
-      for (const p of pts) {
-        ctx.lineTo(p.x + ox, p.y + oy);
-      }
-      ctx.lineTo(w + 60, h + 40);
-      ctx.closePath();
-      ctx.fillStyle = fill;
-      ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-60, h + 40);
+      for (const p of pts) ctx.lineTo(p.x + ox, p.y + oy);
+      ctx.lineTo(w + 60, h + 40); ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
     }
 
-    let timeSec = 0;
-    let meteorCooldown = 0;
-
+    let timeSec = 0, meteorCooldown = 0;
     function render() {
-      timeSec += 0.016;
-      curX += (ptrX - curX) * 0.05;
-      curY += (ptrY - curY) * 0.05;
+      timeSec += 0.016; curX += (ptrX - curX) * 0.05; curY += (ptrY - curY) * 0.05;
       const id = themes[themeIndex].id;
 
       if (id === "aurora") {
         ctx.drawImage(auroraBgCache, 0, 0, w, h);
-
         for (const s of stars) {
           s.phase += s.twinkle;
           const a = 0.25 + (Math.sin(s.phase) * 0.5 + 0.5) * 0.75;
-          const sx = s.x - curX * s.depth * 14;
-          const sy = s.y - curY * s.depth * 10;
-
-          ctx.globalAlpha = a;
-          ctx.fillStyle = s.color;
-          ctx.beginPath();
-          ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
-          ctx.fill();
-
-          if (s.bright) {
-            ctx.globalAlpha = a * 0.35;
-            const flare = s.r * 5.2;
-            ctx.fillRect(sx - flare, sy - 0.5, flare * 2, 1);
-            ctx.fillRect(sx - 0.5, sy - flare, 1, flare * 2);
-          }
+          const sx = s.x - curX * s.depth * 14, sy = s.y - curY * s.depth * 10;
+          ctx.globalAlpha = a; ctx.fillStyle = s.color; ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, Math.PI * 2); ctx.fill();
+          if (s.bright) { ctx.globalAlpha = a * 0.35; const flare = s.r * 5.2; ctx.fillRect(sx - flare, sy - 0.5, flare * 2, 1); ctx.fillRect(sx - 0.5, sy - flare, 1, flare * 2); }
         }
         ctx.globalAlpha = 1;
-
         drawAuroraCurtain(timeSec, h * 0.44, 34, 0.0042, 0.36, "139, 92, 246", "20, 184, 166", "52, 211, 153", 0.38);
         drawAuroraCurtain(timeSec + 4, h * 0.36, 28, 0.0056, 0.28, "232, 121, 249", "56, 189, 248", "16, 185, 129", -0.28);
         drawAuroraCurtain(timeSec + 9, h * 0.52, 22, 0.0068, 0.22, "45, 212, 191", "16, 185, 129", "6, 182, 212", 0.48);
 
         meteorCooldown++;
         if (meteorCooldown > 180 && Math.random() < 0.025) {
-          meteors.push({
-            x: Math.random() * w * 0.85,
-            y: Math.random() * h * 0.28,
-            vx: 7 + Math.random() * 4,
-            vy: 3 + Math.random() * 2,
-            len: 75 + Math.random() * 65,
-            life: 1
-          });
+          meteors.push({ x: Math.random() * w * 0.85, y: Math.random() * h * 0.28, vx: 7 + Math.random() * 4, vy: 3 + Math.random() * 2, len: 75 + Math.random() * 65, life: 1 });
           meteorCooldown = 0;
         }
         for (let i = meteors.length - 1; i >= 0; i--) {
-          const m = meteors[i];
-          m.x += m.vx; m.y += m.vy; m.life -= 0.022;
+          const m = meteors[i]; m.x += m.vx; m.y += m.vy; m.life -= 0.022;
           if (m.life <= 0) { meteors.splice(i, 1); continue; }
           const mg = ctx.createLinearGradient(m.x, m.y, m.x - m.len, m.y - m.len * 0.42);
-          mg.addColorStop(0, `rgba(255,255,255,${m.life})`);
-          mg.addColorStop(1, "rgba(103,232,249,0)");
-          ctx.strokeStyle = mg;
-          ctx.lineWidth = 1.8;
-          ctx.beginPath();
-          ctx.moveTo(m.x, m.y);
-          ctx.lineTo(m.x - m.len, m.y - m.len * 0.42);
-          ctx.stroke();
+          mg.addColorStop(0, `rgba(255,255,255,${m.life})`); mg.addColorStop(1, "rgba(103,232,249,0)");
+          ctx.strokeStyle = mg; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.len, m.y - m.len * 0.42); ctx.stroke();
         }
-
         const mist = ctx.createLinearGradient(0, h * 0.68, 0, h);
-        mist.addColorStop(0, "rgba(16, 185, 129, 0)");
-        mist.addColorStop(0.65, "rgba(20, 184, 166, 0.14)");
-        mist.addColorStop(1, "rgba(4, 10, 20, 0.65)");
-        ctx.fillStyle = mist;
-        ctx.fillRect(0, h * 0.68, w, h * 0.32);
-
+        mist.addColorStop(0, "rgba(16, 185, 129, 0)"); mist.addColorStop(0.65, "rgba(20, 184, 166, 0.14)"); mist.addColorStop(1, "rgba(4, 10, 20, 0.65)");
+        ctx.fillStyle = mist; ctx.fillRect(0, h * 0.68, w, h * 0.32);
         drawMountainLayer(mountainFar, "#061523", -curX * 10, -curY * 4);
         drawMountainLayer(mountainNear, "#02070f", -curX * 20, -curY * 7);
-
       } else if (id === "bokeh") {
         const bg = ctx.createRadialGradient(w * 0.5, h * 0.58, 0, w * 0.5, h * 0.5, Math.max(w, h) * 0.85);
-        bg.addColorStop(0, "#3b1c12");
-        bg.addColorStop(0.45, "#1f0e0c");
-        bg.addColorStop(1, "#0b0505");
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, w, h);
-
-        ctx.save();
-        ctx.globalCompositeOperation = "screen";
+        bg.addColorStop(0, "#3b1c12"); bg.addColorStop(0.45, "#1f0e0c"); bg.addColorStop(1, "#0b0505");
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+        ctx.save(); ctx.globalCompositeOperation = "screen";
         for (const o of bokehOrbs) {
-          o.x += o.vx;
-          o.y += o.vy;
-          o.phase += o.speed;
+          o.x += o.vx; o.y += o.vy; o.phase += o.speed;
           if (o.y < -o.r - 40) { o.y = h + o.r + 30; o.x = Math.random() * w; }
           if (o.x < -o.r - 40) o.x = w + o.r + 30;
           if (o.x > w + o.r + 40) o.x = -o.r - 30;
-
-          const bx = o.x - curX * o.depth * 26;
-          const by = o.y - curY * o.depth * 18;
+          const bx = o.x - curX * o.depth * 26, by = o.y - curY * o.depth * 18;
           const a = o.alpha * (0.75 + 0.25 * Math.sin(o.phase));
           const [r, g, b] = o.color;
-
           const gr = ctx.createRadialGradient(bx, by, o.r * 0.15, bx, by, o.r);
           gr.addColorStop(0, `rgba(${r},${g},${b},${(a * 0.55).toFixed(3)})`);
           gr.addColorStop(0.76, `rgba(${r},${g},${b},${(a * 0.82).toFixed(3)})`);
           gr.addColorStop(0.92, `rgba(${r},${g},${b},${(a * 1.15).toFixed(3)})`);
           gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
-
-          ctx.fillStyle = gr;
-          ctx.beginPath();
-          ctx.arc(bx, by, o.r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(bx, by, o.r, 0, Math.PI * 2); ctx.fill();
         }
         ctx.restore();
-
       } else {
         ctx.drawImage(dawnBgCache, 0, 0, w, h);
-
-        ctx.save();
-        ctx.globalCompositeOperation = "screen";
+        ctx.save(); ctx.globalCompositeOperation = "screen";
         const rayG = ctx.createLinearGradient(w * 0.2, 0, w * 0.75, h);
-        rayG.addColorStop(0, "rgba(255, 245, 225, 0.22)");
-        rayG.addColorStop(0.5, "rgba(255, 220, 200, 0.08)");
-        rayG.addColorStop(1, "rgba(255, 255, 255, 0)");
-        ctx.fillStyle = rayG;
-        ctx.beginPath();
-        ctx.moveTo(w * 0.15, 0); ctx.lineTo(w * 0.55, 0); ctx.lineTo(w * 0.9, h); ctx.lineTo(w * 0.35, h);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-
+        rayG.addColorStop(0, "rgba(255, 245, 225, 0.22)"); rayG.addColorStop(0.5, "rgba(255, 220, 200, 0.08)"); rayG.addColorStop(1, "rgba(255, 255, 255, 0)");
+        ctx.fillStyle = rayG; ctx.beginPath(); ctx.moveTo(w * 0.15, 0); ctx.lineTo(w * 0.55, 0); ctx.lineTo(w * 0.9, h); ctx.lineTo(w * 0.35, h); ctx.closePath(); ctx.fill(); ctx.restore();
         for (const c of clouds) {
-          c.x += c.speed;
-          if (c.x > w + 260) c.x = -260;
-          const cx = c.x - curX * 14;
-          const cy = c.y - curY * 8;
+          c.x += c.speed; if (c.x > w + 260) c.x = -260;
+          const cx = c.x - curX * 14, cy = c.y - curY * 8;
           for (const p of c.puffs) {
-            const px = cx + p.ox * c.scale;
-            const py = cy + p.oy * c.scale;
-            const pr = p.r * c.scale;
+            const px = cx + p.ox * c.scale, py = cy + p.oy * c.scale, pr = p.r * c.scale;
             const cg = ctx.createRadialGradient(px, py - pr * 0.18, pr * 0.08, px, py, pr);
-            cg.addColorStop(0, "rgba(255, 250, 245, 0.52)");
-            cg.addColorStop(0.6, "rgba(255, 222, 212, 0.24)");
-            cg.addColorStop(1, "rgba(255, 210, 210, 0)");
-            ctx.fillStyle = cg;
-            ctx.beginPath();
-            ctx.arc(px, py, pr, 0, Math.PI * 2);
-            ctx.fill();
+            cg.addColorStop(0, "rgba(255, 250, 245, 0.52)"); cg.addColorStop(0.6, "rgba(255, 222, 212, 0.24)"); cg.addColorStop(1, "rgba(255, 210, 210, 0)");
+            ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
           }
         }
       }
-
       for (let i = sparks.length - 1; i >= 0; i--) {
-        const sp = sparks[i];
-        sp.x += sp.vx;
-        sp.y += sp.vy;
-        sp.life -= 0.028;
+        const sp = sparks[i]; sp.x += sp.vx; sp.y += sp.vy; sp.life -= 0.028;
         if (sp.life <= 0) { sparks.splice(i, 1); continue; }
-        ctx.globalAlpha = sp.life;
-        ctx.fillStyle = sp.color;
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.globalAlpha = sp.life; ctx.fillStyle = sp.color; ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
-
       requestAnimationFrame(render);
     }
     render();
 
     const state = {
-      step: 1,
-      maxStep: 1,
-      dateLabel: "",
-      dateParts: null,
-      timeLabel: "",
-      places: new Set(),
-      customPlace: "",
-      wishes: new Set(),
-      pickupAddr: "",
-      contactType: "Telegram",
-      contactVal: "",
-      note: "",
-      ticketCode: "",
-      hasSubmitted: false
+      step: 1, maxStep: 1, dateLabel: "", dateParts: null, timeLabel: "",
+      places: new Set(), customPlace: "", wishes: new Set(), pickupAddr: "",
+      contactType: "Telegram", contactVal: "", note: "", ticketCode: "", hasSubmitted: false
     };
 
     const months = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentyabr", "oktyabr", "noyabr", "dekabr"];
     const days = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
     const timeOptions = ["12:00", "14:00", "16:00", "18:00", "19:30", "20:30"];
-    const placeOptions = [
-      "☕️ Kofe ichamiz",
-      "🍽️ Mazali ovqat",
-      "🎬 Kinoga boramiz",
-      "🌃 Kechki sayr",
-      "🍰 Desert & choy",
-      "🎳 Bouling / o‘yin",
-      "🚗 Mashinada aylanish",
-      "✨ Menga syurpriz"
-    ];
+    const placeOptions = ["☕️ Kofe ichamiz", "🍽️ Mazali ovqat", "🎬 Kinoga boramiz", "🌃 Kechki sayr", "🍰 Desert & choy", "🎳 Bouling / o‘yin", "🚗 Mashinada aylanish", "✨ Menga syurpriz"];
     const wishOptions = ["💐 Gul", "📸 Rasmga tushish", "🎵 Musiqa", "💬 Gaplashish", "🍫 Shirinlik"];
 
     const toastEl = document.getElementById("toast");
     let toastTimer = null;
     function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+      toastEl.textContent = msg; toastEl.classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
     }
-
     function flashMissing(el) {
-      el.classList.remove("need-highlight");
-      void el.offsetWidth;
-      el.classList.add("need-highlight");
+      el.classList.remove("need-highlight"); void el.offsetWidth; el.classList.add("need-highlight");
       setTimeout(() => el.classList.remove("need-highlight"), 950);
     }
-
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, ch => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[ch]));
+      return String(str).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
     }
 
     function buildSmartTips(placesArr, wishesArr) {
@@ -1684,26 +862,19 @@
         if (!ok && has(w, "Rasm")) tips.push("Zo‘r rasmga tushadigan joylarni tanlab qo‘yaman 📸");
         else if (!ok && has(w, "Musiqa")) tips.push("Yoqimli musiqalarni ham tayyorlab qo‘yaman 🎵");
       }
-      const m = (typeof state !== "undefined" && state.dateParts) ? state.dateParts.month : new Date().getMonth();
-      const h = (typeof state !== "undefined" && state.timeLabel) ? parseInt(state.timeLabel.split(":")[0], 10) : 18;
+      const m = state.dateParts ? state.dateParts.month : new Date().getMonth();
+      const h = state.timeLabel ? parseInt(state.timeLabel.split(":")[0], 10) : 18;
       if ([10,11,0,1,2].includes(m)) tips.push(h >= 16 || has(p, "sayr") ? "Kechqurun sovuqroq bo‘ladi, issiqroq kiyinib oling 🧣" : "Havo salqin — issiqroq kiyinib oling, o‘zingizni asrang 🧣");
-      const gn = (typeof GUEST_NAME !== "undefined" && GUEST_NAME) ? GUEST_NAME : "";
-      tips.push(gn ? gn + ", eng chiroyli tabassumingiz bilan chiqsangiz yetadi — sizni ko‘rishni kutyapman 🤍" : "Eng chiroyli tabassumingiz bilan chiqsangiz yetadi — sizni ko‘rishni kutyapman 🤍");
+      tips.push(GUEST_NAME ? GUEST_NAME + ", eng chiroyli tabassumingiz bilan chiqsangiz yetadi — sizni ko‘rishni kutyapman 🤍" : "Eng chiroyli tabassumingiz bilan chiqsangiz yetadi — sizni ko‘rishni kutyapman 🤍");
       return tips;
     }
 
     function renderBarcode(codeStr) {
       const svg = document.getElementById("barcodeSvg");
       let seed = 0;
-      for (let i = 0; i < codeStr.length; i++) {
-        seed = (seed * 31 + codeStr.charCodeAt(i)) >>> 0;
-      }
-      const next = () => {
-        seed = (seed * 1664525 + 1013904223) >>> 0;
-        return seed / 4294967296;
-      };
-      let x = 2;
-      let rects = "";
+      for (let i = 0; i < codeStr.length; i++) seed = (seed * 31 + codeStr.charCodeAt(i)) >>> 0;
+      const next = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      let x = 2, rects = "";
       while (x < 236) {
         const bw = next() < 0.28 ? 3.5 : next() < 0.65 ? 2 : 1.1;
         if (x + bw > 238) break;
@@ -1714,31 +885,16 @@
       svg.innerHTML = rects;
     }
 
-    function fmtIcsDate(d) {
-      const pad = n => String(n).padStart(2, "0");
-      return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
-    }
-
-    function fmtUtcStamp(d) {
-      const pad = n => String(n).padStart(2, "0");
-      return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`;
-    }
-
-    function escapeIcs(str) {
-      return String(str)
-        .replace(/\\/g, "\\\\")
-        .replace(/\r?\n/g, "\\n")
-        .replace(/,/g, "\\,")
-        .replace(/;/g, "\\;");
-    }
+    function fmtIcsDate(d) { const pad = n => String(n).padStart(2, "0"); return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`; }
+    function fmtUtcStamp(d) { const pad = n => String(n).padStart(2, "0"); return `${d.getUTCFullYear()}${pad(d.getUTCMonth()+1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`; }
+    function escapeIcs(str) { return String(str).replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;"); }
 
     function buildCalendarEvent() {
       const start = getTargetDate();
       if (!start) return null;
       const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
       const title = GUEST_NAME ? `${GUEST_NAME} bilan uchrashuv ✨` : "Uchrashuv ✨";
-      const placesArr = Array.from(state.places);
-      const wishesArr = Array.from(state.wishes);
+      const placesArr = Array.from(state.places), wishesArr = Array.from(state.wishes);
       const location = state.customPlace || state.pickupAddr || "Toshkent";
       const descParts = [
         `VIP chipta: ${state.ticketCode}`,
@@ -1752,55 +908,21 @@
     }
 
     function updateGoogleCalLink() {
-      const ev = buildCalendarEvent();
-      const link = document.getElementById("gcalLink");
-      if (!ev) {
-        link.style.display = "none";
-        return;
-      }
+      const ev = buildCalendarEvent(), link = document.getElementById("gcalLink");
+      if (!ev) { link.style.display = "none"; return; }
       link.style.display = "inline-flex";
-      const dates = `${fmtIcsDate(ev.start)}/${fmtIcsDate(ev.end)}`;
-      link.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&dates=${dates}&ctz=Asia/Tashkent&details=${encodeURIComponent(ev.description)}&location=${encodeURIComponent(ev.location)}`;
+      link.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&dates=${fmtIcsDate(ev.start)}/${fmtIcsDate(ev.end)}&ctz=Asia/Tashkent&details=${encodeURIComponent(ev.description)}&location=${encodeURIComponent(ev.location)}`;
     }
 
     document.getElementById("icsBtn").addEventListener("click", () => {
       const ev = buildCalendarEvent();
-      if (!ev) {
-        showToast("Sana yoki soat topilmadi");
-        return;
-      }
-      const uid = `${state.ticketCode.replace("#", "")}-${Date.now()}@taklif`;
-      const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Maxsus Taklif//UZ",
-        "CALSCALE:GREGORIAN",
-        "METHOD:PUBLISH",
-        "BEGIN:VEVENT",
-        `UID:${uid}`,
-        `DTSTAMP:${fmtUtcStamp(new Date())}`,
-        `DTSTART:${fmtIcsDate(ev.start)}`,
-        `DTEND:${fmtIcsDate(ev.end)}`,
-        `SUMMARY:${escapeIcs(ev.title)}`,
-        `LOCATION:${escapeIcs(ev.location)}`,
-        `DESCRIPTION:${escapeIcs(ev.description)}`,
-        "BEGIN:VALARM",
-        "TRIGGER:-PT2H",
-        "ACTION:DISPLAY",
-        "DESCRIPTION:Uchrashuvga 2 soat qoldi ✨",
-        "END:VALARM",
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].join("\r\n");
-
+      if (!ev) { showToast("Sana yoki soat topilmadi"); return; }
+      const uid = `${state.ticketCode.replace("#","")}-${Date.now()}@taklif`;
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Maxsus Taklif//UZ","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT",`UID:${uid}`,`DTSTAMP:${fmtUtcStamp(new Date())}`,`DTSTART:${fmtIcsDate(ev.start)}`,`DTEND:${fmtIcsDate(ev.end)}`,`SUMMARY:${escapeIcs(ev.title)}`,`LOCATION:${escapeIcs(ev.location)}`,`DESCRIPTION:${escapeIcs(ev.description)}`,"BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:Uchrashuvga 2 soat qoldi ✨","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
       const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `uchrashuv-${state.ticketCode.replace("#", "")}.ics`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      const a = document.createElement("a"); a.href = url; a.download = `uchrashuv-${state.ticketCode.replace("#","")}.ics`;
+      document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
       showToast("Kalendar fayli tayyor ✓");
     });
@@ -1808,61 +930,27 @@
     let countdownTimer = null;
     function getTargetDate() {
       if (!state.dateParts || !state.timeLabel) return null;
-      const parts = state.timeLabel.split(":");
-      const hh = parseInt(parts[0], 10);
-      const mm = parseInt(parts[1], 10);
+      const [hh, mm] = state.timeLabel.split(":").map(Number);
       if (Number.isNaN(hh) || Number.isNaN(mm)) return null;
       return new Date(state.dateParts.year, state.dateParts.month, state.dateParts.day, hh, mm, 0, 0);
     }
-
-    function stopCountdown() {
-      if (countdownTimer) {
-        clearInterval(countdownTimer);
-        countdownTimer = null;
-      }
-    }
-
+    function stopCountdown() { if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; } }
     function startCountdown() {
       stopCountdown();
-      const cdGrid = document.getElementById("cdGrid");
-      const cdDone = document.getElementById("cdDone");
-      const cdDays = document.getElementById("cdDays");
-      const cdHours = document.getElementById("cdHours");
-      const cdMins = document.getElementById("cdMins");
-      const cdSecs = document.getElementById("cdSecs");
+      const cdGrid = document.getElementById("cdGrid"), cdDone = document.getElementById("cdDone");
       const target = getTargetDate();
-
-      if (!target) {
-        cdGrid.style.display = "none";
-        cdDone.style.display = "block";
-        cdDone.textContent = "Sana va vaqtni tekshiring";
-        return;
-      }
-
+      if (!target) { cdGrid.style.display = "none"; cdDone.style.display = "block"; cdDone.textContent = "Sana va vaqtni tekshiring"; return; }
       function tick() {
         const diff = target.getTime() - Date.now();
-        if (diff <= 0) {
-          cdGrid.style.display = "none";
-          cdDone.style.display = "block";
-          cdDone.textContent = "Uchrashuv vaqti keldi ✨";
-          stopCountdown();
-          return;
-        }
-        cdGrid.style.display = "grid";
-        cdDone.style.display = "none";
+        if (diff <= 0) { cdGrid.style.display = "none"; cdDone.style.display = "block"; cdDone.textContent = "Uchrashuv vaqti keldi ✨"; stopCountdown(); return; }
+        cdGrid.style.display = "grid"; cdDone.style.display = "none";
         const totalSec = Math.floor(diff / 1000);
-        const d = Math.floor(totalSec / 86400);
-        const hr = Math.floor((totalSec % 86400) / 3600);
-        const mn = Math.floor((totalSec % 3600) / 60);
-        const sc = totalSec % 60;
-        cdDays.textContent = String(d).padStart(2, "0");
-        cdHours.textContent = String(hr).padStart(2, "0");
-        cdMins.textContent = String(mn).padStart(2, "0");
-        cdSecs.textContent = String(sc).padStart(2, "0");
+        document.getElementById("cdDays").textContent = String(Math.floor(totalSec / 86400)).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(totalSec % 60).padStart(2, "0");
       }
-
-      tick();
-      countdownTimer = setInterval(tick, 1000);
+      tick(); countdownTimer = setInterval(tick, 1000);
     }
 
     function goToStep(num) {
@@ -1872,107 +960,48 @@
       document.body.dataset.step = String(num);
       document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
       document.getElementById(`step${num}`).classList.add("active");
-
-      if (num === 2) {
-        document.getElementById("savedBadge2").classList.toggle("show", state.maxStep >= 3 || state.hasSubmitted);
-        updateStep2Btn();
-      }
+      if (num === 2) { document.getElementById("savedBadge2").classList.toggle("show", state.maxStep >= 3 || state.hasSubmitted); updateStep2Btn(); }
       if (num === 3) updateStep3Btn();
       if (num === 4) updateStep4Btn();
       if (num === 5) requestAnimationFrame(updateTicketMask);
-
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    const yesBtn = document.getElementById("yesBtn");
-    const noBtn = document.getElementById("noBtn");
-    const step1Btns = document.getElementById("step1Btns");
-    const phrases = [
-      "Rostdanmi? 🥺",
-      "Yaxshilab o‘ylang...",
-      "Bosolmaysiz 😜",
-      "Qo‘ying endi 😉",
-      "Baribir Ha bosasiz!",
-      "Urinmang ham 😅"
-    ];
-    let tries = 0;
-    let yesScale = 1;
-    let lastMove = 0;
+    const yesBtn = document.getElementById("yesBtn"), noBtn = document.getElementById("noBtn"), step1Btns = document.getElementById("step1Btns");
+    const phrases = ["Rostdanmi? 🥺","Yaxshilab o‘ylang...","Bosolmaysiz 😜","Qo‘ying endi 😉","Baribir Ha bosasiz!","Urinmang ham 😅"];
+    let tries = 0, yesScale = 1, lastMove = 0;
 
     function resetNoBtn(full = false) {
-      noBtn.style.position = "";
-      noBtn.style.left = "";
-      noBtn.style.top = "";
-      noBtn.style.zIndex = "";
-      noBtn.style.display = "";
+      noBtn.style.position = ""; noBtn.style.left = ""; noBtn.style.top = ""; noBtn.style.zIndex = ""; noBtn.style.display = "";
       if (noBtn.parentElement !== step1Btns) step1Btns.appendChild(noBtn);
-      if (full) {
-        noBtn.textContent = "Yo‘q 🫣";
-        tries = 0;
-        yesScale = 1;
-        yesBtn.style.transform = "";
-      }
+      if (full) { noBtn.textContent = "Yo‘q 🫣"; tries = 0; yesScale = 1; yesBtn.style.transform = ""; }
     }
 
     function moveNoButton(e) {
       if (e) e.preventDefault();
       if (state.step !== 1) return;
-      const now = Date.now();
-      if (now - lastMove < 120) return;
-      lastMove = now;
-
-      noBtn.textContent = phrases[tries % phrases.length];
-      tries++;
-
-      if (yesScale < 1.3) {
-        yesScale += 0.06;
-        yesBtn.style.transform = `scale(${yesScale})`;
-      }
-
+      const nowMs = Date.now();
+      if (nowMs - lastMove < 120) return;
+      lastMove = nowMs;
+      noBtn.textContent = phrases[tries % phrases.length]; tries++;
+      if (yesScale < 1.3) { yesScale += 0.06; yesBtn.style.transform = `scale(${yesScale})`; }
       if (noBtn.parentElement !== document.body) document.body.appendChild(noBtn);
-      noBtn.style.position = "fixed";
-      noBtn.style.zIndex = "999";
-
+      noBtn.style.position = "fixed"; noBtn.style.zIndex = "999";
       const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
       const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-      const nr = noBtn.getBoundingClientRect();
-      const yr = yesBtn.getBoundingClientRect();
-      const yCx = yr.left + yr.width / 2;
-      const yCy = yr.top + yr.height / 2;
-
-      const minX = 16;
-      const maxX = Math.max(minX, vw - nr.width - 16);
-      const minY = 62;
-      const maxY = Math.max(minY, vh - nr.height - 28);
-
+      const nr = noBtn.getBoundingClientRect(), yr = yesBtn.getBoundingClientRect();
+      const yCx = yr.left + yr.width / 2, yCy = yr.top + yr.height / 2;
+      const minX = 16, maxX = Math.max(minX, vw - nr.width - 16), minY = 62, maxY = Math.max(minY, vh - nr.height - 28);
       const minDist = Math.max(150, (yr.width + nr.width) / 2 + 54);
       let bestX = minX, bestY = minY, bestDist = 0;
-
       for (let i = 0; i < 40; i++) {
-        const cx = minX + Math.random() * (maxX - minX);
-        const cy = minY + Math.random() * (maxY - minY);
-        const nCx = cx + nr.width / 2;
-        const nCy = cy + nr.height / 2;
-        const dist = Math.hypot(nCx - yCx, nCy - yCy);
-        if (dist > bestDist) {
-          bestDist = dist;
-          bestX = cx;
-          bestY = cy;
-        }
-        const safeBox =
-          cx + nr.width < yr.left - 44 ||
-          cx > yr.right + 44 ||
-          cy + nr.height < yr.top - 44 ||
-          cy > yr.bottom + 44;
-        if (safeBox && dist >= minDist) {
-          bestX = cx;
-          bestY = cy;
-          break;
-        }
+        const cx = minX + Math.random() * (maxX - minX), cy = minY + Math.random() * (maxY - minY);
+        const dist = Math.hypot(cx + nr.width / 2 - yCx, cy + nr.height / 2 - yCy);
+        if (dist > bestDist) { bestDist = dist; bestX = cx; bestY = cy; }
+        const safeBox = cx + nr.width < yr.left - 44 || cx > yr.right + 44 || cy + nr.height < yr.top - 44 || cy > yr.bottom + 44;
+        if (safeBox && dist >= minDist) { bestX = cx; bestY = cy; break; }
       }
-
-      noBtn.style.left = Math.round(bestX) + "px";
-      noBtn.style.top = Math.round(bestY) + "px";
+      noBtn.style.left = Math.round(bestX) + "px"; noBtn.style.top = Math.round(bestY) + "px";
     }
 
     noBtn.addEventListener("mouseenter", moveNoButton);
@@ -1980,27 +1009,20 @@
     noBtn.addEventListener("click", moveNoButton);
 
     function launchHearts() {
-      const icons = ["❤️", "💖", "✨", "🥰", "🎉"];
+      const icons = ["❤️","💖","✨","🥰","🎉"];
       for (let i = 0; i < 24; i++) {
         setTimeout(() => {
-          const el = document.createElement("span");
-          el.className = "heart-burst";
+          const el = document.createElement("span"); el.className = "heart-burst";
           el.textContent = icons[Math.floor(Math.random() * icons.length)];
-          el.style.left = (Math.random() * 88 + 6) + "vw";
-          el.style.bottom = "-24px";
-          document.body.appendChild(el);
-          setTimeout(() => el.remove(), 2400);
+          el.style.left = (Math.random() * 88 + 6) + "vw"; el.style.bottom = "-24px";
+          document.body.appendChild(el); setTimeout(() => el.remove(), 2400);
         }, i * 65);
       }
     }
 
-    yesBtn.addEventListener("click", () => {
-      noBtn.style.display = "none";
-      launchHearts();
-      goToStep(2);
-    });
+    yesBtn.addEventListener("click", () => { noBtn.style.display = "none"; launchHearts(); goToStep(2); });
 
-    // === 2-BOSQICH: Sana va soat (bugun + 1 dan boshlab 5 kunlik farq) ===
+    // === 2-BOSQICH: Sana va soat (ketma-ket kunlar: 25..30) ===
     const dateGrid = document.getElementById("dateGrid");
     const timeGrid = document.getElementById("timeGrid");
     const customTime = document.getElementById("customTime");
@@ -2012,30 +1034,23 @@
     const baseStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() + START_OFFSET_DAYS);
 
     let firstLbl = "", lastLbl = "";
-    for (let i = 0; i < DATE_COUNT; i++) {
-      const d = new Date(baseStart.getFullYear(), baseStart.getMonth(), baseStart.getDate() + i * STEP_DAYS);
-      const yr = d.getFullYear();
-      const mo = d.getMonth();
-      const num = d.getDate();
-      const mon = months[mo];
-      const wd = days[d.getDay()];
-      const tag = i === 0 ? "Ertaga" : `+${i * STEP_DAYS} kun`;
+    for (let i = 0; i <= DAYS_AHEAD; i++) {
+      const d = new Date(baseStart.getFullYear(), baseStart.getMonth(), baseStart.getDate() + i);
+      const yr = d.getFullYear(), mo = d.getMonth(), num = d.getDate(), mon = months[mo], wd = days[d.getDay()];
+      const tag = i === 0 ? "Ertaga" : wd;
       const full = `${num}-${mon} (${wd})`;
       if (i === 0) firstLbl = `${num}-${mon}`;
-      if (i === DATE_COUNT - 1) lastLbl = `${num}-${mon}`;
+      if (i === DAYS_AHEAD) lastLbl = `${num}-${mon}`;
 
       const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "date-chip";
+      btn.type = "button"; btn.className = "date-chip";
       btn.innerHTML = `<span class="d-tag">${tag}</span><span class="d-num">${num}</span><span class="d-mon">${mon}</span>`;
       btn.addEventListener("click", () => {
         const changed = state.dateLabel && state.dateLabel !== full && state.maxStep >= 3;
         dateGrid.querySelectorAll(".date-chip").forEach(el => el.classList.remove("selected"));
         btn.classList.add("selected");
-        state.dateLabel = full;
-        state.dateParts = { year: yr, month: mo, day: num };
-        step2Err.textContent = "";
-        updateStep2Btn();
+        state.dateLabel = full; state.dateParts = { year: yr, month: mo, day: num };
+        step2Err.textContent = ""; updateStep2Btn();
         if (changed) showToast("Sana yangilandi ✓");
       });
       dateGrid.appendChild(btn);
@@ -2043,226 +1058,122 @@
     document.getElementById("dateRangeHint").textContent = `${firstLbl} — ${lastLbl}`;
 
     timeOptions.forEach(t => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pill";
-      btn.textContent = t;
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "pill"; btn.textContent = t;
       btn.addEventListener("click", () => {
         const changed = state.timeLabel && state.timeLabel !== t && state.maxStep >= 3;
         timeGrid.querySelectorAll(".pill").forEach(el => el.classList.remove("selected"));
-        btn.classList.add("selected");
-        customTime.value = "";
-        state.timeLabel = t;
-        step2Err.textContent = "";
-        updateStep2Btn();
+        btn.classList.add("selected"); customTime.value = ""; state.timeLabel = t;
+        step2Err.textContent = ""; updateStep2Btn();
         if (changed) showToast("Soat yangilandi ✓");
       });
       timeGrid.appendChild(btn);
     });
 
     customTime.addEventListener("input", () => {
-      const val = customTime.value;
-      const changed = state.timeLabel && state.timeLabel !== val && state.maxStep >= 3;
+      const val = customTime.value, changed = state.timeLabel && state.timeLabel !== val && state.maxStep >= 3;
       timeGrid.querySelectorAll(".pill").forEach(el => el.classList.remove("selected"));
-      state.timeLabel = val || "";
-      step2Err.textContent = "";
-      updateStep2Btn();
+      state.timeLabel = val || ""; step2Err.textContent = ""; updateStep2Btn();
       if (val && changed) showToast("Soat yangilandi ✓");
     });
 
     function updateStep2Btn() {
       if (!state.dateLabel) {
-        toStep3Btn.classList.add("btn-locked");
-        toStep3Btn.classList.remove("ready-pulse");
-        toStep3Btn.textContent = "Avval kunni tanlang";
-        timePreview.textContent = "Kun va soatni tanlang";
+        toStep3Btn.classList.add("btn-locked"); toStep3Btn.classList.remove("ready-pulse");
+        toStep3Btn.textContent = "Avval kunni tanlang"; timePreview.textContent = "Kun va soatni tanlang";
       } else if (!state.timeLabel) {
-        toStep3Btn.classList.add("btn-locked");
-        toStep3Btn.classList.remove("ready-pulse");
-        toStep3Btn.textContent = "Endi soatni tanlang";
-        timePreview.innerHTML = `📅 <b>${escapeHtml(state.dateLabel)}</b> — soatni tanlang`;
+        toStep3Btn.classList.add("btn-locked"); toStep3Btn.classList.remove("ready-pulse");
+        toStep3Btn.textContent = "Endi soatni tanlang"; timePreview.innerHTML = `📅 <b>${escapeHtml(state.dateLabel)}</b> — soatni tanlang`;
       } else {
-        const tgt = getTargetDate();
-        const isPast = tgt && tgt.getTime() <= Date.now();
-        toStep3Btn.classList.remove("btn-locked");
-        toStep3Btn.classList.add("ready-pulse");
+        const tgt = getTargetDate(), isPast = tgt && tgt.getTime() <= Date.now();
+        toStep3Btn.classList.remove("btn-locked"); toStep3Btn.classList.add("ready-pulse");
         toStep3Btn.textContent = state.hasSubmitted ? "Keyingisiga →" : "Reja tanlashga o‘tish →";
         timePreview.innerHTML = `📅 <b>${escapeHtml(state.dateLabel)}</b> &nbsp;•&nbsp; ⏰ <b>${escapeHtml(state.timeLabel)}</b>${isPast ? `<span class="past-warn">Bu soat o‘tib ketgan — xohlasangiz boshqa vaqt tanlang</span>` : ""}`;
       }
     }
 
-    document.getElementById("backTo1").addEventListener("click", () => {
-      resetNoBtn(false);
-      goToStep(1);
-    });
-
+    document.getElementById("backTo1").addEventListener("click", () => { resetNoBtn(false); goToStep(1); });
     toStep3Btn.addEventListener("click", () => {
-      if (!state.dateLabel) {
-        step2Err.textContent = "Davom etish uchun tepadan kunni tanlang 🙂";
-        flashMissing(dateGrid);
-        return;
-      }
-      if (!state.timeLabel) {
-        step2Err.textContent = "Endi qulay soatni tanlang yoki pastga yozing ⏰";
-        flashMissing(timeGrid);
-        return;
-      }
-      step2Err.textContent = "";
-      goToStep(3);
+      if (!state.dateLabel) { step2Err.textContent = "Davom etish uchun tepadan kunni tanlang 🙂"; flashMissing(dateGrid); return; }
+      if (!state.timeLabel) { step2Err.textContent = "Endi qulay soatni tanlang yoki pastga yozing ⏰"; flashMissing(timeGrid); return; }
+      step2Err.textContent = ""; goToStep(3);
     });
 
-    const placeGrid = document.getElementById("placeGrid");
-    const wishGrid = document.getElementById("wishGrid");
-    const customPlaceInput = document.getElementById("customPlace");
-    const toStep4Btn = document.getElementById("toStep4");
-    const step3Err = document.getElementById("step3Err");
+    const placeGrid = document.getElementById("placeGrid"), wishGrid = document.getElementById("wishGrid");
+    const customPlaceInput = document.getElementById("customPlace"), toStep4Btn = document.getElementById("toStep4"), step3Err = document.getElementById("step3Err");
 
     placeOptions.forEach(item => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "opt-card";
-      btn.textContent = item;
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "opt-card"; btn.textContent = item;
       btn.addEventListener("click", () => {
         btn.classList.toggle("selected");
-        if (state.places.has(item)) state.places.delete(item);
-        else state.places.add(item);
-        step3Err.textContent = "";
-        updateStep3Btn();
+        if (state.places.has(item)) state.places.delete(item); else state.places.add(item);
+        step3Err.textContent = ""; updateStep3Btn();
       });
       placeGrid.appendChild(btn);
     });
-
     wishOptions.forEach(item => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pill";
-      btn.textContent = item;
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "pill"; btn.textContent = item;
       btn.addEventListener("click", () => {
         btn.classList.toggle("selected");
-        if (state.wishes.has(item)) state.wishes.delete(item);
-        else state.wishes.add(item);
+        if (state.wishes.has(item)) state.wishes.delete(item); else state.wishes.add(item);
       });
       wishGrid.appendChild(btn);
     });
-
-    customPlaceInput.addEventListener("input", () => {
-      step3Err.textContent = "";
-      updateStep3Btn();
-    });
+    customPlaceInput.addEventListener("input", () => { step3Err.textContent = ""; updateStep3Btn(); });
 
     function updateStep3Btn() {
       const ok = state.places.size > 0 || customPlaceInput.value.trim().length > 0;
-      toStep4Btn.classList.toggle("btn-locked", !ok);
-      toStep4Btn.classList.toggle("ready-pulse", ok);
+      toStep4Btn.classList.toggle("btn-locked", !ok); toStep4Btn.classList.toggle("ready-pulse", ok);
       toStep4Btn.textContent = ok ? "Davom etish →" : "Kamida 1 ta reja tanlang";
     }
-
     document.getElementById("backTo2").addEventListener("click", () => goToStep(2));
     toStep4Btn.addEventListener("click", () => {
       state.customPlace = customPlaceInput.value.trim();
-      if (state.places.size === 0 && !state.customPlace) {
-        step3Err.textContent = "Kamida bitta reja tanlang yoki aniq joy nomini yozing 😊";
-        flashMissing(placeGrid);
-        return;
-      }
-      step3Err.textContent = "";
-      goToStep(4);
+      if (state.places.size === 0 && !state.customPlace) { step3Err.textContent = "Kamida bitta reja tanlang yoki aniq joy nomini yozing 😊"; flashMissing(placeGrid); return; }
+      step3Err.textContent = ""; goToStep(4);
     });
 
-    const pickupAddr = document.getElementById("pickupAddr");
-    const contactTypeRow = document.getElementById("contactTypeRow");
-    const contactVal = document.getElementById("contactVal");
-    const customNote = document.getElementById("customNote");
-    const finishBtn = document.getElementById("finishBtn");
-    const step4Err = document.getElementById("step4Err");
+    const pickupAddr = document.getElementById("pickupAddr"), contactTypeRow = document.getElementById("contactTypeRow");
+    const contactVal = document.getElementById("contactVal"), customNote = document.getElementById("customNote");
+    const finishBtn = document.getElementById("finishBtn"), step4Err = document.getElementById("step4Err");
 
-    pickupAddr.addEventListener("input", () => {
-      step4Err.textContent = "";
-      updateStep4Btn();
-    });
-
+    pickupAddr.addEventListener("input", () => { step4Err.textContent = ""; updateStep4Btn(); });
     contactTypeRow.querySelectorAll(".pill").forEach(pill => {
       pill.addEventListener("click", () => {
         contactTypeRow.querySelectorAll(".pill").forEach(p => p.classList.remove("selected"));
-        pill.classList.add("selected");
-        state.contactType = pill.dataset.ctype;
-        if (state.contactType === "Telefon") {
-          contactVal.type = "tel";
-          contactVal.placeholder = "+998 90 123 45 67 (ixtiyoriy)";
-        } else if (state.contactType === "Instagram") {
-          contactVal.type = "text";
-          contactVal.placeholder = "@instagram_username (ixtiyoriy)";
-        } else {
-          contactVal.type = "text";
-          contactVal.placeholder = "@username (ixtiyoriy)";
-        }
+        pill.classList.add("selected"); state.contactType = pill.dataset.ctype;
+        if (state.contactType === "Telefon") { contactVal.type = "tel"; contactVal.placeholder = "+998 90 123 45 67 (ixtiyoriy)"; }
+        else if (state.contactType === "Instagram") { contactVal.type = "text"; contactVal.placeholder = "@instagram_username (ixtiyoriy)"; }
+        else { contactVal.type = "text"; contactVal.placeholder = "@username (ixtiyoriy)"; }
       });
     });
 
     function updateStep4Btn() {
-      if (pickupAddr.value.trim().length < 2) {
-        finishBtn.classList.add("btn-locked");
-        finishBtn.classList.remove("ready-pulse");
-        finishBtn.textContent = "Olib ketish manzilini yozing";
-      } else {
-        finishBtn.classList.remove("btn-locked");
-        finishBtn.classList.add("ready-pulse");
-        finishBtn.textContent = state.hasSubmitted ? "Yangilash va saqlash ✓" : "Tasdiqlash ✨";
-      }
+      const ok = pickupAddr.value.trim().length >= 2;
+      finishBtn.classList.toggle("btn-locked", !ok); finishBtn.classList.toggle("ready-pulse", ok);
+      finishBtn.textContent = !ok ? "Olib ketish manzilini yozing" : (state.hasSubmitted ? "Yangilash va saqlash ✓" : "Tasdiqlash ✨");
     }
-
     document.getElementById("backTo3").addEventListener("click", () => goToStep(3));
 
     finishBtn.addEventListener("click", async () => {
-      if (pickupAddr.value.trim().length < 2) {
-        step4Err.textContent = "Qayerdan olib ketishimni qisqacha yozib qo‘ying 📍";
-        flashMissing(pickupAddr);
-        pickupAddr.focus();
-        return;
-      }
-
-      state.pickupAddr = pickupAddr.value.trim();
-      state.contactVal = contactVal.value.trim();
-      state.note = customNote.value.trim();
-
+      if (pickupAddr.value.trim().length < 2) { step4Err.textContent = "Qayerdan olib ketishimni qisqacha yozib qo‘ying 📍"; flashMissing(pickupAddr); pickupAddr.focus(); return; }
+      state.pickupAddr = pickupAddr.value.trim(); state.contactVal = contactVal.value.trim(); state.note = customNote.value.trim();
       const isUpdate = state.hasSubmitted;
       if (!state.ticketCode) state.ticketCode = `#${Math.floor(1000 + Math.random() * 9000)}`;
-
-      const placesArr = Array.from(state.places);
-      const wishesArr = Array.from(state.wishes);
-
-      const hasWebhook = WEBHOOK_URL.startsWith("https://");
-      const statusPill = document.getElementById("statusPill");
-      finishBtn.disabled = true;
-      finishBtn.textContent = "Saqlanmoqda...";
+      const placesArr = Array.from(state.places), wishesArr = Array.from(state.wishes);
+      const hasWebhook = WEBHOOK_URL.startsWith("https://"), statusPill = document.getElementById("statusPill");
+      finishBtn.disabled = true; finishBtn.textContent = "Saqlanmoqda...";
 
       if (hasWebhook) {
-        const payload = {
-          k: SENDER_KEY,
-          guestName: GUEST_NAME,
-          code: state.ticketCode,
-          updated: isUpdate,
-          date: state.dateLabel,
-          time: state.timeLabel,
-          plans: placesArr.join(", "),
-          place: state.customPlace,
-          wishes: wishesArr.join(", "),
-          pickup: state.pickupAddr,
-          contactType: state.contactVal ? state.contactType : "",
-          contact: state.contactVal,
-          note: state.note,
-          noTries: tries,
-          theme: themes[themeIndex].id,
-          submittedAt: new Date().toISOString()
-        };
-
         try {
           await fetch(WEBHOOK_URL, {
-            method: "POST",
-            mode: "no-cors",
-            keepalive: true,
+            method: "POST", mode: "no-cors", keepalive: true,
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
+            body: JSON.stringify({
+              k: SENDER_KEY, guestName: GUEST_NAME, code: state.ticketCode, updated: isUpdate,
+              date: state.dateLabel, time: state.timeLabel, plans: placesArr.join(", "), place: state.customPlace,
+              wishes: wishesArr.join(", "), pickup: state.pickupAddr, contactType: state.contactVal ? state.contactType : "",
+              contact: state.contactVal, note: state.note, noTries: tries, theme: themes[themeIndex].id, submittedAt: new Date().toISOString()
+            })
           });
         } catch (_) {}
         statusPill.textContent = isUpdate ? "✓ O‘zgarish yetib bordi" : "✓ Javobingiz yetib bordi";
@@ -2270,68 +1181,29 @@
         statusPill.textContent = isUpdate ? "✓ O‘zgarish saqlandi" : "✓ Javobingiz qabul qilindi";
       }
 
-      document.getElementById("finalTitle").textContent = GUEST_NAME
-        ? `Kelishdik, ${GUEST_NAME}!`
-        : "Kelishdik, ko‘rishguncha!";
+      document.getElementById("finalTitle").textContent = GUEST_NAME ? `Kelishdik, ${GUEST_NAME}!` : "Kelishdik, ko‘rishguncha!";
       document.getElementById("finalDesc").textContent = "Hammasini tanlovingizga qarab chiroyli tayyorlab qo‘yaman.";
-      document.getElementById("ticketTitle").textContent = GUEST_NAME
-        ? `✨ ${GUEST_NAME} uchun`
-        : "✨ Uchrashuv rejamiz";
+      document.getElementById("ticketTitle").textContent = GUEST_NAME ? `✨ ${GUEST_NAME} uchun` : "✨ Uchrashuv rejamiz";
       document.getElementById("ticketCode").textContent = state.ticketCode;
 
-      const html = `
-        <div class="ticket-row">
-          <div><b>Sana va vaqt</b>${escapeHtml(state.dateLabel)} — soat ${escapeHtml(state.timeLabel)}</div>
-          <button type="button" class="edit-mini" data-edit="2">Vaqt</button>
-        </div>
-        <div class="ticket-row">
-          <div>
-            <b>Rejamiz</b>${escapeHtml(placesArr.join(", ") || state.customPlace)}
-            ${placesArr.length && state.customPlace ? `<br><span style="opacity:.82">Joy: ${escapeHtml(state.customPlace)}</span>` : ""}
-            ${wishesArr.length ? `<br><span style="opacity:.82">Istaklar: ${escapeHtml(wishesArr.join(" • "))}</span>` : ""}
-          </div>
-          <button type="button" class="edit-mini" data-edit="3">Reja</button>
-        </div>
-        <div class="ticket-row">
-          <div>
-            <b>Olib ketish manzili</b>${escapeHtml(state.pickupAddr)}
-            ${state.contactVal ? `<br><span style="opacity:.82">${escapeHtml(state.contactType)}: ${escapeHtml(state.contactVal)}</span>` : ""}
-            ${state.note ? `<br><span style="opacity:.82">Izoh: ${escapeHtml(state.note)}</span>` : ""}
-          </div>
-          <button type="button" class="edit-mini" data-edit="4">Manzil</button>
-        </div>
+      document.getElementById("ticketContent").innerHTML = `
+        <div class="ticket-row"><div><b>Sana va vaqt</b>${escapeHtml(state.dateLabel)} — soat ${escapeHtml(state.timeLabel)}</div><button type="button" class="edit-mini" data-edit="2">Vaqt</button></div>
+        <div class="ticket-row"><div><b>Rejamiz</b>${escapeHtml(placesArr.join(", ") || state.customPlace)}${placesArr.length && state.customPlace ? `<br><span style="opacity:.82">Joy: ${escapeHtml(state.customPlace)}</span>` : ""}${wishesArr.length ? `<br><span style="opacity:.82">Istaklar: ${escapeHtml(wishesArr.join(" • "))}</span>` : ""}</div><button type="button" class="edit-mini" data-edit="3">Reja</button></div>
+        <div class="ticket-row"><div><b>Olib ketish manzili</b>${escapeHtml(state.pickupAddr)}${state.contactVal ? `<br><span style="opacity:.82">${escapeHtml(state.contactType)}: ${escapeHtml(state.contactVal)}</span>` : ""}${state.note ? `<br><span style="opacity:.82">Izoh: ${escapeHtml(state.note)}</span>` : ""}</div><button type="button" class="edit-mini" data-edit="4">Manzil</button></div>
       `;
+      document.getElementById("ticketContent").querySelectorAll(".edit-mini").forEach(btn => btn.addEventListener("click", () => goToStep(Number(btn.dataset.edit))));
 
-      document.getElementById("ticketContent").innerHTML = html;
-      document.getElementById("ticketContent").querySelectorAll(".edit-mini").forEach(btn => {
-        btn.addEventListener("click", () => goToStep(Number(btn.dataset.edit)));
-      });
-
-      const tipBox = document.getElementById("smartTip");
-      tipBox.innerHTML = "";
-      buildSmartTips(placesArr, wishesArr).forEach(line => {
-        const p = document.createElement("p");
-        p.textContent = line;
-        tipBox.appendChild(p);
-      });
+      const tipBox = document.getElementById("smartTip"); tipBox.innerHTML = "";
+      buildSmartTips(placesArr, wishesArr).forEach(line => { const p = document.createElement("p"); p.textContent = line; tipBox.appendChild(p); });
 
       renderBarcode(`${state.ticketCode}-${state.dateLabel}-${state.timeLabel}`);
       const pad = n => String(n).padStart(2, "0");
-      const dp = state.dateParts
-        ? `${pad(state.dateParts.day)}.${pad(state.dateParts.month + 1)}.${state.dateParts.year}`
-        : "";
-      document.getElementById("barcodeMeta").textContent = dp
-        ? `${state.ticketCode} • ${dp}`
-        : `${state.ticketCode}`;
+      const dp = state.dateParts ? `${pad(state.dateParts.day)}.${pad(state.dateParts.month + 1)}.${state.dateParts.year}` : "";
+      document.getElementById("barcodeMeta").textContent = dp ? `${state.ticketCode} • ${dp}` : `${state.ticketCode}`;
 
       updateGoogleCalLink();
-
-      state.hasSubmitted = true;
-      finishBtn.disabled = false;
-      updateStep4Btn();
-      goToStep(5);
-      startCountdown();
-      launchHearts();
+      state.hasSubmitted = true; finishBtn.disabled = false; updateStep4Btn();
+      goToStep(5); startCountdown(); launchHearts();
     });
 
     document.getElementById("editAgainBtn").addEventListener("click", () => goToStep(2));
